@@ -53,7 +53,7 @@ PORT=4400 npm start
 HOST=0.0.0.0 PORT=4317 npm start
 ```
 
-На Windows также можно запустить `start.cmd` или `start.ps1`.
+На Windows также можно запустить `start.cmd` (запуск) или `start.ps1`. Остановить сервер из трекера можно через `stop.cmd` или `npm run stop`.
 
 > Авторизации нет. Не выставляйте приложение в интернет без reverse-proxy и аутентификации.
 
@@ -68,6 +68,7 @@ npm run status
 npm run stop
 ```
 
+- `start.cmd` и `stop.cmd` — то же самое двойным щелчком в корне трекера;
 - `status` показывает PID, порт, путь к базе и возраст heartbeat;
 - `stop` отправляет SIGTERM серверу из lock-файла;
 - устаревший lock (процесс уже умер) удаляется автоматически;
