@@ -5,6 +5,7 @@ import { extname, join, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { openApp, DB_PATH, UPLOAD_DIR, ROOT } from './lib/app.mjs';
 import * as db from './lib/db.mjs';
+import { acquireServerLock } from './lib/server-lock.mjs';
 import { exportVault, buildSectionBrief } from './lib/export-vault.mjs';
 import { importVault } from './lib/import-vault.mjs';
 import {
@@ -44,6 +45,14 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8',
   '.woff2': 'font/woff2',
 };
+
+let serverLock = null;
+try {
+  serverLock = acquireServerLock({ dbPath: DB_PATH, host: HOST, port: PORT });
+} catch (error) {
+  console.error(`\n[kb] ${error.message}\n`);
+  process.exit(1);
+}
 
 const database = openApp();
 
@@ -629,6 +638,7 @@ server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  PROJECT OS — база знаний проекта');
   console.log(`  http://${HOST}:${PORT}`);
+  console.log(`  PID:    ${process.pid}`);
   console.log(`  SQLite: ${DB_PATH}`);
   console.log(`  Vault:  ${db.listProjects(database).map((p) => `${p.slug} -> ${p.export_path}`).join(', ')}`);
   console.log('');
@@ -637,13 +647,36 @@ server.listen(PORT, HOST, () => {
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {
     console.error(`Порт ${PORT} занят. Запустите с PORT=другой_порт.`);
+    serverLock?.release();
     process.exit(1);
   }
   throw error;
 });
 
-process.on('SIGINT', () => {
-  console.log('\n[kb] остановка');
-  database.close();
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`\n[kb] остановка (${signal})`);
+  try {
+    serverLock?.release();
+  } catch {
+    // Блокировка уже освобождена.
+  }
+  try {
+    database.close();
+  } catch {
+    // База уже закрыта.
+  }
   process.exit(0);
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('exit', () => {
+  try {
+    serverLock?.release();
+  } catch {
+    // Ничего не делаем при аварийном выходе.
+  }
 });

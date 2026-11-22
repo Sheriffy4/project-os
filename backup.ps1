@@ -2,6 +2,10 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+if (Test-Path (Join-Path $PSScriptRoot "data\server.lock")) {
+  Write-Host "Внимание: сервер запущен. База снимается консистентно, но uploads/vault могут меняться."
+  Write-Host "Для полной консистентности остановите сервер: npm run stop"
+}
 $dir = Join-Path $PSScriptRoot "backups"
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 $out = Join-Path $dir "project-os-$stamp.zip"
@@ -16,6 +20,7 @@ try {
     "projects",
     "exports",
     "lib",
+    "scripts",
     "public",
     "server.mjs",
     "cli.mjs",

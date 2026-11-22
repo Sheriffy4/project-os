@@ -23,6 +23,8 @@ exports/
 !/scripts/backup-db.mjs
 !/scripts/cleanup-uploads.mjs
 !/scripts/backfill-status-history.mjs
+!/scripts/server-status.mjs
+!/scripts/stop-server.mjs
 
 *.log
 .env
