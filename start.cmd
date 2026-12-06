@@ -10,5 +10,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
+call "%~dp0syncthing-start.cmd" >nul 2>&1
+
 node --no-warnings server.mjs
 pause

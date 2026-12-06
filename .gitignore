@@ -13,6 +13,13 @@ exports/
 /.opencode/
 /projects.7z
 /tmp_*.py
+/tmp_*.mjs
+
+# Syncthing runtime/control files.
+/sync-control/
+/.stignore
+/.stfolder/
+*.sync-conflict-*
 
 # Game-specific / local-only seed and migration files.
 # The reusable tracker works with an empty database and the new-project wizard.
@@ -25,6 +32,7 @@ exports/
 !/scripts/backfill-status-history.mjs
 !/scripts/server-status.mjs
 !/scripts/stop-server.mjs
+!/scripts/syncthing-control.mjs
 
 *.log
 .env

@@ -530,6 +530,41 @@ label.field > span { letter-spacing: .6px; }
 .modal .form-grid { margin-top: 8px; }
 .modal-close { float: right; border: 0; background: transparent; color: var(--dim); font-size: 22px; line-height: 1; }
 
+/* ── Sync ───────────────────────────────────────────────── */
+.sync-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.sync-card { display: flex; flex-direction: column; gap: 8px; }
+.sync-status-line { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sync-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--muted); }
+.sync-kv b { color: var(--text); font-weight: 650; text-align: right; }
+.sync-kv code { font: 10px var(--mono); color: var(--accent-2); overflow-wrap: anywhere; text-align: right; }
+.sync-card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.sync-folder-row, .sync-device-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.sync-folder-row:last-child, .sync-device-row:last-child { border-bottom: 0; }
+.sync-folder-row.primary { background: rgba(232,114,42,.04); border-radius: 8px; padding: 8px; }
+.sync-folder-main { flex: 1; min-width: 0; }
+.sync-folder-main code { font: 10px var(--mono); color: var(--accent-2); }
+.sync-folder-state, .sync-device-state { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.sync-device-row > div:first-child { flex: 1; min-width: 0; }
+.sync-device-row code { font: 10px var(--mono); color: var(--accent-2); overflow-wrap: anywhere; }
+.sync-run-form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.sync-run-form .field { min-width: 280px; flex: 1; }
+.sync-progress { height: 8px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin: 8px 0; }
+.sync-progress > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s; }
+.sync-job-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sync-steps { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.sync-step { display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: var(--muted); padding: 4px 0; border-bottom: 1px dotted var(--line-soft); }
+.sync-step:last-child { border-bottom: 0; }
+.sync-step-icon { width: 16px; text-align: center; color: var(--dim); }
+.sync-step.done .sync-step-icon { color: var(--green); }
+.sync-step.running .sync-step-icon { color: var(--accent-2); }
+.sync-step.error .sync-step-icon { color: var(--red); }
+.sync-step.warning .sync-step-icon { color: var(--accent-2); }
+.sync-step-label { color: var(--text); font-weight: 600; }
+.sync-step .hint { margin-left: auto; text-align: right; }
+.sync-log { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.sync-log summary { cursor: pointer; font-size: 11px; color: var(--muted); }
+.sync-log pre { font: 10px/1.5 var(--mono); color: var(--dim); max-height: 180px; overflow: auto; white-space: pre-wrap; }
+
 /* ── Project files ──────────────────────────────────────── */
 .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .pc-gear {

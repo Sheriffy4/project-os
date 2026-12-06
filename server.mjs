@@ -16,6 +16,7 @@ import {
   writeProjectFile,
 } from './lib/project-files.mjs';
 import { DEFAULT_SECTIONS, buildKickoffPrompt, buildStarterPrompts, starterIdeasFor } from './lib/templates.mjs';
+import { SyncManager, publicConfig } from './lib/sync.mjs';
 
 const PORT = Number(process.env.PORT || 4317);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -54,7 +55,37 @@ try {
   process.exit(1);
 }
 
-const database = openApp();
+let database = openApp();
+let maintenance = null;
+let activeApi = 0;
+
+const syncManager = new SyncManager({
+  root: ROOT,
+  dbPath: DB_PATH,
+  openApp,
+  getDatabase: () => database,
+  setDatabase: (value) => {
+    database = value;
+  },
+  onMaintenance: (active, info) => {
+    maintenance = active ? (info || {}) : null;
+  },
+  stopServer: () => {
+    shutdown('sync').catch((error) => console.error('[sync] shutdown:', error));
+  },
+  waitForDrain: async (timeoutMs = 5000) => {
+    const started = Date.now();
+    while (activeApi > 0 && Date.now() - started < timeoutMs) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  },
+});
+
+try {
+  await syncManager.init();
+} catch (error) {
+  console.warn(`[sync] init: ${error.message}`);
+}
 
 function json(res, status, data) {
   const body = JSON.stringify(data);
@@ -275,9 +306,86 @@ async function handleApi(req, res, url) {
       ok: true,
       version: '0.2.0',
       db: DB_PATH,
-      projects: db.listProjects(database).length,
+      projects: maintenance || !database ? null : db.listProjects(database).length,
+      maintenance: Boolean(maintenance),
+      syncJob: syncManager.job?.status || 'idle',
       time: new Date().toISOString(),
     });
+  }
+
+  if (p === '/api/sync/status' && method === 'GET') {
+    return json(res, 200, await syncManager.status());
+  }
+
+  if (p === '/api/sync/config' && method === 'GET') {
+    return json(res, 200, { config: publicConfig(syncManager.config) });
+  }
+
+  if (p === '/api/sync/config' && method === 'PUT') {
+    const body = await readBody(req);
+    const config = syncManager.setConfig(body);
+    return json(res, 200, { ok: true, config: publicConfig(config) });
+  }
+
+  if (p === '/api/sync/run' && method === 'POST') {
+    const body = await readBody(req);
+    try {
+      const job = await syncManager.startJob({
+        direction: body.direction || 'auto',
+        force: Boolean(body.force),
+        reopenDb: body.reopenDb,
+        stopTracker: body.stopTracker,
+      });
+      return json(res, 200, { ok: true, job });
+    } catch (error) {
+      throw new HttpError(error.status || 400, error.message);
+    }
+  }
+
+  if (p === '/api/sync/folders/delete' && method === 'POST') {
+    const body = await readBody(req);
+    try {
+      return json(res, 200, await syncManager.removeFolder(String(body.id || '')));
+    } catch (error) {
+      throw new HttpError(400, error.message);
+    }
+  }
+
+  if (p === '/api/sync/devices/delete' && method === 'POST') {
+    const body = await readBody(req);
+    try {
+      return json(res, 200, await syncManager.removeDevice(String(body.id || '')));
+    } catch (error) {
+      throw new HttpError(400, error.message);
+    }
+  }
+
+  if (p === '/api/sync/reopen' && method === 'POST') {
+    try {
+      return json(res, 200, await syncManager.reopen());
+    } catch (error) {
+      throw new HttpError(error.status || 400, error.message);
+    }
+  }
+
+  if (p === '/api/sync/syncthing/start' && method === 'POST') {
+    try {
+      return json(res, 200, { ok: true, ...(await syncManager.startSyncthing()) });
+    } catch (error) {
+      throw new HttpError(error.code === 'SYNCTHING_NOT_INSTALLED' ? 409 : 400, error.message);
+    }
+  }
+
+  if (p === '/api/sync/syncthing/stop' && method === 'POST') {
+    return json(res, 200, { ok: true, ...(await syncManager.stopSyncthing()) });
+  }
+
+  if (p === '/api/sync/install' && method === 'POST') {
+    try {
+      return json(res, 200, { ok: true, ...(await syncManager.installSyncthing()) });
+    } catch (error) {
+      throw new HttpError(400, error.message);
+    }
   }
 
   if (p === '/api/meta') {
@@ -620,9 +728,19 @@ const server = http.createServer(async (req, res) => {
   }
   res.setHeader('Access-Control-Allow-Origin', '*');
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+  const isSyncApi = url.pathname.startsWith('/api/sync') || url.pathname === '/api/health';
   try {
+    if (maintenance && !isSyncApi) {
+      json(res, 503, { error: maintenance.error || 'Идёт синхронизация. База временно закрыта.' });
+      return;
+    }
     if (url.pathname.startsWith('/api/')) {
-      await handleApi(req, res, url);
+      if (!isSyncApi) activeApi += 1;
+      try {
+        await handleApi(req, res, url);
+      } finally {
+        if (!isSyncApi) activeApi = Math.max(0, activeApi - 1);
+      }
     } else {
       await serveStatic(res, decodeURIComponent(url.pathname));
     }
@@ -654,25 +772,39 @@ server.on('error', (error) => {
 });
 
 let shuttingDown = false;
-function shutdown(signal) {
+async function shutdown(signal) {
   if (shuttingDown) return;
+  if (syncManager?.job?.status === 'running') {
+    console.log('\n[kb] синхронизация ещё выполняется; остановка отложена.');
+    return;
+  }
   shuttingDown = true;
   console.log(`\n[kb] остановка (${signal})`);
+  let closedBySync = false;
+  try {
+    closedBySync = await syncManager.shutdown();
+  } catch (error) {
+    console.error(`[sync] shutdown: ${error.message}`);
+  }
   try {
     serverLock?.release();
   } catch {
     // Блокировка уже освобождена.
   }
   try {
-    database.close();
+    if (!closedBySync && database) database.close();
   } catch {
     // База уже закрыта.
   }
   process.exit(0);
 }
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => {
+  shutdown('SIGINT').catch((error) => console.error(error));
+});
+process.on('SIGTERM', () => {
+  shutdown('SIGTERM').catch((error) => console.error(error));
+});
 process.on('exit', () => {
   try {
     serverLock?.release();

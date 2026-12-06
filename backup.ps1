@@ -26,8 +26,18 @@ try {
     "cli.mjs",
     "package.json",
     "README.md",
+    "THIRD_PARTY_NOTICES.md",
     "start.cmd",
-    "start.ps1"
+    "start.ps1",
+    "stop.cmd",
+    "syncthing-start.cmd",
+    "syncthing-stop.cmd",
+    "syncthing-restart.cmd",
+    "syncthing-status.cmd",
+    "syncthing-install.cmd",
+    "syncthing-service-install.cmd",
+    "syncthing-service-remove.cmd",
+    "syncthing-service.vbs"
   ) | Where-Object { Test-Path (Join-Path $PSScriptRoot $_) }
 
   Compress-Archive -Path ($paths | ForEach-Object { Join-Path $PSScriptRoot $_ }) -DestinationPath $out -Force

@@ -11,6 +11,7 @@
     "backup": "powershell -ExecutionPolicy Bypass -File backup.ps1",
     "status": "node --no-warnings scripts/server-status.mjs",
     "stop": "node --no-warnings scripts/stop-server.mjs",
+    "syncthing": "node --no-warnings scripts/syncthing-control.mjs",
     "cleanup:uploads": "node --no-warnings scripts/cleanup-uploads.mjs",
     "backfill:status": "node --no-warnings scripts/backfill-status-history.mjs"
   },
