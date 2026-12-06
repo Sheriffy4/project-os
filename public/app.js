@@ -72,6 +72,10 @@ const state = {
   syncConfig: null,
   syncLoading: false,
   syncError: '',
+  syncSuggestions: [],
+  syncSuggestionsLoaded: false,
+  syncSuggestionsLoading: false,
+  syncSuggestionsError: '',
   syncTimer: null,
 };
 
@@ -904,6 +908,20 @@ function renderSync() {
     </div>`;
   }).join('');
 
+  const suggestions = state.syncSuggestions || [];
+  const suggestionRows = suggestions.map((item) => `<div class="sync-folder-row">
+    <div class="sync-folder-main">
+      <div><b>${escapeHtml(item.label)}</b> ${item.source === 'project' ? '<span class="pill accent">проект</span>' : '<span class="pill">рядом</span>'}</div>
+      <code>${escapeHtml(item.id)}</code>
+      <div class="hint">${escapeHtml(item.path)}</div>
+    </div>
+    <div class="sync-folder-state">
+      ${item.already
+        ? '<span class="pill green">уже добавлена</span>'
+        : `<button class="btn small accent" data-action="sync-add-suggested" data-id="${escapeHtml(item.id)}" data-label="${escapeHtml(item.label)}" data-path="${escapeHtml(item.path)}">Добавить</button>`}
+    </div>
+  </div>`).join('');
+
   const remoteRows = (cfg.remoteDevices || []).map((device) => {
     const status = remote.find((item) => item.device === device.name || item.device === device.id);
     const conn = connections[device.id];
@@ -944,7 +962,18 @@ function renderSync() {
       <div class="panel sync-card">
         <h2>Папки</h2>
         ${folderRows || '<div class="hint">Папки ещё не настроены.</div>'}
-        <div class="sync-card-actions"><button class="btn small ghost" data-action="sync-add-folder">+ Добавить папку</button></div>
+        ${state.syncSuggestionsLoading ? '<div class="hint">Ищу папки рядом с трекером…</div>' : ''}
+        ${state.syncSuggestionsError ? `<div class="hint">${escapeHtml(state.syncSuggestionsError)}</div>` : ''}
+        ${state.syncSuggestionsLoaded && suggestionRows
+          ? `<div class="sync-suggest"><div class="sync-suggest-head"><b>Найденные папки</b><button class="btn small ghost" data-action="sync-suggest-refresh">Обновить</button></div>${suggestionRows}</div>`
+          : ''}
+        ${state.syncSuggestionsLoaded && !suggestionRows
+          ? '<div class="hint">Рядом с трекером не найдено новых папок.</div>'
+          : ''}
+        <div class="sync-card-actions">
+          <button class="btn small ghost" data-action="sync-add-folder">+ Добавить папку</button>
+          <button class="btn small ghost" data-action="sync-suggest-refresh">Найти папки</button>
+        </div>
       </div>
       <div class="panel sync-card">
         <h2>Устройства</h2>
@@ -1004,6 +1033,9 @@ function renderSync() {
       <div class="hint">Syncthing: MPL-2.0 · <a href="https://github.com/syncthing/syncthing" target="_blank" rel="noopener">исходный код</a>.</div>
     </div>
     `;
+  if (!state.syncSuggestionsLoaded && !state.syncSuggestionsLoading && !state.syncSuggestionsError) {
+    loadSyncSuggestions();
+  }
   scheduleSyncRefresh();
 }
 
@@ -1020,6 +1052,24 @@ async function refreshSync(silent = false) {
     state.syncError = error.message;
   } finally {
     state.syncLoading = false;
+    if (state.view === 'sync') renderSync();
+  }
+}
+
+async function loadSyncSuggestions(force = false) {
+  if (state.syncSuggestionsLoading) return;
+  if (!force && state.syncSuggestionsLoaded) return;
+  state.syncSuggestionsLoading = true;
+  state.syncSuggestionsError = '';
+  if (state.view === 'sync') renderSync();
+  try {
+    const data = await api('/api/sync/folders/suggest');
+    state.syncSuggestions = data.suggestions || [];
+  } catch (error) {
+    state.syncSuggestionsError = error.message;
+  } finally {
+    state.syncSuggestionsLoaded = true;
+    state.syncSuggestionsLoading = false;
     if (state.view === 'sync') renderSync();
   }
 }
@@ -2108,6 +2158,31 @@ document.addEventListener('click', async (event) => {
   }
   if (action === 'sync-reload') {
     await init();
+    return;
+  }
+  if (action === 'sync-suggest-refresh') {
+    state.syncSuggestionsLoaded = false;
+    state.syncSuggestionsError = '';
+    await loadSyncSuggestions(true);
+    return;
+  }
+  if (action === 'sync-add-suggested') {
+    const id = actionEl.dataset.id;
+    const label = actionEl.dataset.label || id;
+    const path = actionEl.dataset.path;
+    if (!id || !path) return;
+    const config = state.syncStatus?.config || state.syncConfig || {};
+    const externalFolders = [...(config.externalFolders || [])];
+    if (!externalFolders.some((folder) => String(folder.path || '').toLowerCase() === String(path).toLowerCase())) {
+      externalFolders.push({ id, label, path });
+    }
+    try {
+      await saveSyncConfigPatch({ externalFolders }, 'Папка добавлена');
+      state.syncSuggestionsLoaded = false;
+      await loadSyncSuggestions(true);
+    } catch (error) {
+      toast(error.message, 'err');
+    }
     return;
   }
   if (action === 'sync-add-folder') {

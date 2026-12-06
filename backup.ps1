@@ -30,6 +30,8 @@ try {
     "start.cmd",
     "start.ps1",
     "project-os.vbs",
+    "tray.ps1",
+    "tray-start.vbs",
     "stop.cmd",
     "syncthing-hidden.vbs",
     "syncthing-start.cmd",

@@ -353,6 +353,10 @@ async function handleApi(req, res, url) {
     }
   }
 
+  if (p === '/api/sync/folders/suggest' && method === 'GET') {
+    return json(res, 200, syncManager.suggestFolders());
+  }
+
   if (p === '/api/sync/folders/delete' && method === 'POST') {
     const body = await readBody(req);
     try {
