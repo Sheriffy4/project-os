@@ -923,7 +923,7 @@ function renderSync() {
       <div><div class="eyebrow">МЕЖДУ ПК</div><h1>Синхронизация</h1><div class="sub">Syncthing передаёт папки между ПК. База закрывается на время передачи, поэтому SQLite не повреждается.</div></div>
       <div class="head-actions">
         <button class="btn ghost" data-action="sync-refresh">Обновить</button>
-        ${running ? '<a class="btn ghost" href="http://127.0.0.1:8384" target="_blank" rel="noopener">Syncthing GUI</a>' : ''}
+        ${running ? `<a class="btn ghost" href="${escapeHtml(syncthing.apiUrl || cfg.apiUrl || 'http://127.0.0.1:8384')}" target="_blank" rel="noopener">Открыть Syncthing</a>` : ''}
       </div>
     </div>
     ${s.startupWarning ? `<div class="file-warning"><div><b>Проверка базы:</b> ${escapeHtml(s.startupWarning)}</div></div>` : ''}

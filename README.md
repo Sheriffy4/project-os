@@ -53,7 +53,7 @@ PORT=4400 npm start
 HOST=0.0.0.0 PORT=4317 npm start
 ```
 
-На Windows также можно запустить `start.cmd` (запуск) или `start.ps1`. Остановить сервер из трекера можно через `stop.cmd` или `npm run stop`.
+На Windows `start.cmd` запускает Syncthing и трекер в фоне, без DOS-окон, и открывает браузер. Для отладки в консоли используйте `start.ps1 -Foreground`. Остановить сервер можно через `stop.cmd` или `npm run stop`. Двойной щелчок по `project-os.vbs` делает то же самое без окна `start.cmd`.
 
 > Авторизации нет. Не выставляйте приложение в интернет без reverse-proxy и аутентификации.
 
@@ -69,6 +69,8 @@ npm run stop
 ```
 
 - `start.cmd` и `stop.cmd` — то же самое двойным щелчком в корне трекера;
+- `start.cmd` использует `project-os.vbs` и `syncthing-hidden.vbs`: Syncthing и `node.exe` работают без видимых консольных окон;
+- `start.ps1 -Foreground` запускает сервер в текущей консоли для отладки;
 - `status` показывает PID, порт, путь к базе и возраст heartbeat;
 - `stop` просит сервер завершиться через `/api/shutdown`, дожидается выхода и сохраняет снимок базы для Syncthing; при недоступности API — SIGTERM;
 - устаревший lock (процесс уже умер) удаляется автоматически;
@@ -284,7 +286,7 @@ API:
 
 ### 9. Синхронизация через Syncthing
 
-Syncthing работает отдельным процессом, независимо от окна трекера. Бинарник и его конфиг лежат в `local/syncthing/` (в Git не входят). GUI Syncthing по умолчанию — `http://127.0.0.1:8384`, REST API с ключом.
+Syncthing работает отдельным фоновым процессом без консольного окна. Статус, папки и прогресс синхронизации видны в разделе **«Синхронизация»**; кнопка **«Открыть Syncthing»** открывает полный веб-интерфейс. Бинарник и его конфиг лежат в `local/syncthing/` (в Git не входят). GUI Syncthing по умолчанию — `http://127.0.0.1:8384`, REST API с ключом.
 
 Установка и запуск:
 
@@ -296,7 +298,7 @@ npm run syncthing -- status
 .\syncthing-restart.cmd
 ```
 
-`start.cmd` при запуске трекера вызывает `syncthing-start.cmd`. Если Syncthing уже запущен, повторно он не стартует. Автозапуск при входе в Windows:
+`start.cmd` при запуске трекера вызывает `syncthing-start.cmd` и запускает Syncthing скрыто. Если Syncthing уже запущен, повторно он не стартует. Автозапуск при входе в Windows:
 
 ```powershell
 .\syncthing-service-install.cmd

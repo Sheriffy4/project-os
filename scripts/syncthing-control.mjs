@@ -42,7 +42,7 @@ async function main() {
       apiKey: config.apiKey,
     });
     if (command !== 'autostart') {
-      console.log(`Syncthing запущен: ${config.apiUrl} (PID ${started.pid || 'внешний'})`);
+      console.log(`Syncthing запущен: ${config.apiUrl}${started.pid ? ` (PID ${started.pid})` : ''}`);
     }
     return;
   }
@@ -57,7 +57,7 @@ async function main() {
     await stopSyncthing({ root: ROOT, apiUrl: config.apiUrl, apiKey: config.apiKey });
     await new Promise((resolve) => setTimeout(resolve, 800));
     const started = await ensureStarted({ root: ROOT, apiUrl: config.apiUrl, apiKey: config.apiKey });
-    console.log(`Syncthing перезапущен: ${config.apiUrl} (PID ${started.pid || 'внешний'})`);
+    console.log(`Syncthing перезапущен: ${config.apiUrl}${started.pid ? ` (PID ${started.pid})` : ''}`);
     return;
   }
 
