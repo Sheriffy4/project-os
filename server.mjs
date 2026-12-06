@@ -313,6 +313,17 @@ async function handleApi(req, res, url) {
     });
   }
 
+  if (p === '/api/shutdown' && method === 'POST') {
+    if (syncManager.job?.status === 'running') {
+      throw new HttpError(409, 'Синхронизация ещё выполняется. Дождитесь завершения.');
+    }
+    json(res, 200, { ok: true });
+    setTimeout(() => {
+      shutdown('api').catch((error) => console.error(`[kb] shutdown: ${error.message}`));
+    }, 200);
+    return;
+  }
+
   if (p === '/api/sync/status' && method === 'GET') {
     return json(res, 200, await syncManager.status());
   }
@@ -728,7 +739,7 @@ const server = http.createServer(async (req, res) => {
   }
   res.setHeader('Access-Control-Allow-Origin', '*');
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-  const isSyncApi = url.pathname.startsWith('/api/sync') || url.pathname === '/api/health';
+  const isSyncApi = url.pathname.startsWith('/api/sync') || url.pathname === '/api/health' || url.pathname === '/api/shutdown';
   try {
     if (maintenance && !isSyncApi) {
       json(res, 503, { error: maintenance.error || 'Идёт синхронизация. База временно закрыта.' });
