@@ -36,7 +36,9 @@ try {
     "syncthing-status.cmd",
     "syncthing-install.cmd",
     "syncthing-service-install.cmd",
+    "syncthing-service-install.ps1",
     "syncthing-service-remove.cmd",
+    "syncthing-service-remove.ps1",
     "syncthing-service.vbs"
   ) | Where-Object { Test-Path (Join-Path $PSScriptRoot $_) }
 
