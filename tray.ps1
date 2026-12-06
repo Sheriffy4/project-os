@@ -147,6 +147,7 @@ $notify = New-Object System.Windows.Forms.NotifyIcon
 $notify.Icon = $icon
 $notify.Text = 'Project OS'
 $notify.Visible = $true
+Show-Balloon 'Project OS работает в трее. Правый клик — меню.'
 
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
 $statusItem = New-Object System.Windows.Forms.ToolStripMenuItem
