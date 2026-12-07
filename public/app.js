@@ -942,6 +942,15 @@ function renderSync() {
   );
   const remoteCounts = remoteDevice?.counts?.ideas;
   const selfCounts = self?.counts?.ideas;
+  const selfIdeas = Number(self?.counts?.ideas || 0);
+  const remoteIdeas = Number(remoteDevice?.counts?.ideas || 0);
+  const selfAttachments = Number(self?.counts?.attachments || 0);
+  const remoteAttachments = Number(remoteDevice?.counts?.attachments || 0);
+  const diverged = Boolean(
+    self?.dirty
+    && remoteDevice?.dirty
+    && (selfIdeas !== remoteIdeas || selfAttachments !== remoteAttachments),
+  );
 
   main.innerHTML = `
     <div class="page-head">
@@ -951,8 +960,13 @@ function renderSync() {
         ${running ? `<a class="btn ghost" href="${escapeHtml(syncthing.apiUrl || cfg.apiUrl || 'http://127.0.0.1:8384')}" target="_blank" rel="noopener">Открыть Syncthing</a>` : ''}
       </div>
     </div>
+    <div class="hint">Syncthing 100% — это только файлы. Живая база применяется отдельной операцией; после успешной синхронизации обновите страницу или нажмите «Обновить данные трекера».</div>
     ${s.startupWarning ? `<div class="file-warning"><div><b>Проверка базы:</b> ${escapeHtml(s.startupWarning)}</div></div>` : ''}
-    ${remoteNewer ? `<div class="file-warning"><div><b>На ${escapeHtml(remoteDevice.device || 'втором ПК')} есть более новые изменения.</b> Syncthing показывает 100% по файлам, но живая база этого ПК не обновлена: ${escapeHtml(String(selfCounts ?? '?'))} записей здесь, ${escapeHtml(String(remoteCounts ?? '?'))} там. Сделайте pull с ${escapeHtml(remoteDevice.device || 'второго ПК')}; если локальная база тоже менялась — force после бэкапа.</div></div>` : ''}
+    ${diverged
+      ? `<div class="file-warning"><div><b>Базы разошлись.</b> Здесь ${selfIdeas} идей и ${selfAttachments} вложений; на ${escapeHtml(remoteDevice.device || 'втором ПК')} — ${remoteIdeas} и ${remoteAttachments}. Автоматическая синхронизация остановится, чтобы не потерять данные. Сначала нужно слить изменения; force не поможет.</div></div>`
+      : remoteNewer
+        ? `<div class="file-warning"><div><b>На ${escapeHtml(remoteDevice.device || 'втором ПК')} есть более новые изменения.</b> Syncthing показывает 100% по файлам, но живая база этого ПК не обновлена: ${escapeHtml(String(selfCounts ?? '?'))} записей здесь, ${escapeHtml(String(remoteCounts ?? '?'))} там. Нажмите «Синхронизировать» на этом ПК, чтобы забрать базу.</div></div>`
+        : ''}
     ${s.conflicts?.length ? `<div class="file-warning"><div><b>Найдены конфликты Syncthing:</b> ${s.conflicts.slice(0, 6).map(escapeHtml).join('<br>')}</div><div class="hint">Не применяйте снимок, пока не разберёте конфликты.</div></div>` : ''}
     ${s.maintenance && !job ? `<div class="file-warning"><div><b>База закрыта.</b> ${escapeHtml(s.maintenance.error || 'Синхронизация завершена или ждёт открытия.')}</div><div class="file-warning-actions"><button class="btn accent" data-action="sync-reopen">Открыть базу</button></div></div>` : ''}
     <div class="sync-grid">
@@ -1003,16 +1017,20 @@ function renderSync() {
     <div class="panel">
       <h2>Синхронизировать</h2>
       <form id="sync-run-form" class="sync-run-form">
-        <label class="field"><span>Направление</span><select class="input" name="direction">
-          <option value="auto">Авто: определить по изменениям</option>
-          <option value="push">Отправить этот ПК → второй</option>
-          <option value="pull">Забрать второй ПК → этот</option>
-          <option value="check">Только проверить</option>
-        </select></label>
-        <label class="check-item"><input type="checkbox" name="force"> Разрешить перезапись при конфликте</label>
-        <button class="btn accent" type="submit" ${!running || job?.status === 'running' || !cfg.enabled || s.maintenance ? 'disabled' : ''}>Синхронизировать</button>
+        <button class="btn accent" type="submit" ${!running || job?.status === 'running' || !cfg.enabled || s.maintenance || diverged ? 'disabled' : ''}>${diverged ? 'Нужно слияние' : 'Синхронизировать'}</button>
         ${s.maintenance ? '<button class="btn ghost" type="button" data-action="sync-reopen">Открыть базу</button>' : ''}
+        <details class="sync-advanced">
+          <summary>Дополнительно: направление и перезапись</summary>
+          <label class="field"><span>Направление</span><select class="input" name="direction">
+            <option value="auto">Авто: определить по изменениям</option>
+            <option value="push">Отправить этот ПК → второй</option>
+            <option value="pull">Забрать второй ПК → этот</option>
+            <option value="check">Только проверить</option>
+          </select></label>
+          <label class="check-item"><input type="checkbox" name="force"> Разрешить перезапись при конфликте</label>
+        </details>
       </form>
+      <div class="hint">Одна кнопка: приложение само определит, откуда забрать базу. Если обе базы менялись, синхронизация остановится, чтобы не потерять данные. Обычно нажимайте кнопку на ПК, который должен получить данные.</div>
       <div class="hint">Перед синхронизацией остановите ИИ-агентов и Blender. База будет закрыта, затем открыта по настройке.</div>
       ${!cfg.enabled ? '<div class="file-warning compact"><div>Синхронизация выключена. Включите её в настройках ниже.</div></div>' : ''}
       ${remoteRows ? '' : '<div class="file-warning compact"><div>Добавьте Device ID второго ПК, иначе доставку нельзя подтвердить.</div></div>'}

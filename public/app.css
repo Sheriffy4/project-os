@@ -543,6 +543,9 @@ label.field > span { letter-spacing: .6px; }
 .sync-folder-row.primary { background: rgba(232,114,42,.04); border-radius: 8px; padding: 8px; }
 .sync-suggest { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); max-height: 280px; overflow: auto; }
 .sync-suggest-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sync-advanced { margin-top: 8px; }
+.sync-advanced summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.sync-advanced .field, .sync-advanced .check-item { margin-top: 8px; }
 .sync-folder-main { flex: 1; min-width: 0; }
 .sync-folder-main code { font: 10px var(--mono); color: var(--accent-2); }
 .sync-folder-state, .sync-device-state { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }

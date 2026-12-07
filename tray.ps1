@@ -98,10 +98,29 @@ function Update-Tray {
     0
   }
 
+  $self = $status.control.self
+  $remote = @($status.control.remote)[0]
+  $selfIdeas = if ($self -and $self.counts) { [int]$self.counts.ideas } else { 0 }
+  $remoteIdeas = if ($remote -and $remote.counts) { [int]$remote.counts.ideas } else { 0 }
+  $selfAttachments = if ($self -and $self.counts) { [int]$self.counts.attachments } else { 0 }
+  $remoteAttachments = if ($remote -and $remote.counts) { [int]$remote.counts.attachments } else { 0 }
+  $diverged = [bool]($self -and $remote -and $self.dirty -and $remote.dirty -and (
+    ($selfIdeas -ne $remoteIdeas) -or ($selfAttachments -ne $remoteAttachments)
+  ))
+
   if ($job -and $job.status -eq 'running') {
     $percent = [math]::Round([double]$job.progress, 0)
     $notify.Text = "Project OS: синхронизация $percent%"
     $statusItem.Text = "Синхронизация: $percent% · $($job.direction)"
+  } elseif ($diverged) {
+    $notify.Text = 'Project OS: базы разошлись'
+    $statusItem.Text = "Нужно слияние: здесь $selfIdeas/$selfAttachments, на $($remote.device) $remoteIdeas/$remoteAttachments"
+    if (-not $script:lastDiverged) {
+      Show-Balloon "Базы разошлись: здесь $selfIdeas идей и $selfAttachments вложений, на $($remote.device) — $remoteIdeas и $remoteAttachments. Синхронизация остановлена."
+    }
+  } elseif ($job -and $job.status -eq 'error') {
+    $notify.Text = 'Project OS: ошибка синхронизации'
+    $statusItem.Text = "Ошибка: $($job.error)"
   } elseif ($syncthing.running) {
     $notify.Text = "Project OS: Syncthing $percent%"
     $statusItem.Text = "Syncthing работает · папки $percent%"
@@ -109,9 +128,10 @@ function Update-Tray {
     $notify.Text = 'Project OS: Syncthing остановлен'
     $statusItem.Text = 'Syncthing остановлен'
   }
+  $script:lastDiverged = $diverged
 
-  $syncItem.Text = if ($job -and $job.status -eq 'running') { "Синхронизация: $percent%" } else { 'Синхронизировать' }
-  $syncItem.Enabled = -not ($job -and $job.status -eq 'running')
+  $syncItem.Text = if ($diverged) { 'Нужно слияние' } elseif ($job -and $job.status -eq 'running') { "Синхронизация: $percent%" } else { 'Синхронизировать' }
+  $syncItem.Enabled = -not $diverged -and -not ($job -and $job.status -eq 'running')
   $openSyncthingItem.Enabled = [bool]$syncthing.running
   $startSyncthingItem.Enabled = (-not $syncthing.running) -and [bool]$syncthing.installed
   $stopSyncthingItem.Enabled = [bool]$syncthing.running
