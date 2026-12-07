@@ -935,6 +935,13 @@ function renderSync() {
   const statusSummary = self
     ? `${self.db_open ? 'база открыта' : 'база закрыта'} · ${self.dirty ? 'есть локальные изменения' : 'изменений нет'}${self.db_sha256 ? ` · ${escapeHtml(self.db_sha256.slice(0, 12))}` : ''}`
     : 'статус ещё не записан';
+  const remoteDevice = remote[0] || null;
+  const remoteNewer = Boolean(
+    remoteDevice?.dirty
+    && String(remoteDevice.last_activity_at || '') > String(self?.last_activity_at || ''),
+  );
+  const remoteCounts = remoteDevice?.counts?.ideas;
+  const selfCounts = self?.counts?.ideas;
 
   main.innerHTML = `
     <div class="page-head">
@@ -945,6 +952,7 @@ function renderSync() {
       </div>
     </div>
     ${s.startupWarning ? `<div class="file-warning"><div><b>Проверка базы:</b> ${escapeHtml(s.startupWarning)}</div></div>` : ''}
+    ${remoteNewer ? `<div class="file-warning"><div><b>На ${escapeHtml(remoteDevice.device || 'втором ПК')} есть более новые изменения.</b> Syncthing показывает 100% по файлам, но живая база этого ПК не обновлена: ${escapeHtml(String(selfCounts ?? '?'))} записей здесь, ${escapeHtml(String(remoteCounts ?? '?'))} там. Сделайте pull с ${escapeHtml(remoteDevice.device || 'второго ПК')}; если локальная база тоже менялась — force после бэкапа.</div></div>` : ''}
     ${s.conflicts?.length ? `<div class="file-warning"><div><b>Найдены конфликты Syncthing:</b> ${s.conflicts.slice(0, 6).map(escapeHtml).join('<br>')}</div><div class="hint">Не применяйте снимок, пока не разберёте конфликты.</div></div>` : ''}
     ${s.maintenance && !job ? `<div class="file-warning"><div><b>База закрыта.</b> ${escapeHtml(s.maintenance.error || 'Синхронизация завершена или ждёт открытия.')}</div><div class="file-warning-actions"><button class="btn accent" data-action="sync-reopen">Открыть базу</button></div></div>` : ''}
     <div class="sync-grid">
