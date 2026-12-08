@@ -348,7 +348,7 @@ npm run syncthing -- status
 - Кнопка **«Опубликовать snapshot»** пишет outbox вручную, не закрывая базу.
 - Проверка: `npm run verify:sync-outbox`.
 
-Настройки синхронизации хранятся локально в `local/sync.json`, общие состояния — в `sync-control/` внутри синхронизируемой папки. `.stignore` создаётся автоматически и исключает `.git`, `backups`, `local`, `node_modules`, временные файлы, `data/server.lock`, `data/*.db` и WAL/SHM.
+Настройки синхронизации хранятся локально в `local/sync.json`, общие состояния — в `sync-control/` внутри синхронизируемой папки. `.stignore` создаётся автоматически и исключает `.git`, `backups`, `local`, `node_modules`, временные файлы, `data/server.lock`, `data/*.db`, `sync-control/db-snapshot.db` и WAL/SHM. Код трекера (`lib`, `public`, `scripts`, `server.mjs`, `package.json`, `README.md`, `*.cmd/*.ps1/*.vbs`) тоже исключён из Syncthing: обновляйте код через `git pull`, а Syncthing оставьте для данных и `sync-control/outbox`.
 
 Важно:
 
