@@ -58,8 +58,9 @@ try {
   check('readOutbox hash', read?.actual_sha256 === result.manifest.db_sha256);
   check('readOutbox counts', read?.counts?.ideas === 2 && read?.counts?.attachments === 1);
   check('outbox revision positive', Number(result.manifest.revision) > 0);
-  check('legacy control state not written', !existsSync(join(root, 'sync-control', 'state.json')));
-  check('legacy snapshot not written', !existsSync(join(root, 'sync-control', 'db-snapshot.db')));
+  check('legacy control state written', existsSync(join(root, 'sync-control', 'state.json')));
+  check('legacy snapshot written', existsSync(join(root, 'sync-control', 'db-snapshot.db')));
+  check('legacy state writer', JSON.parse(readFileSync(join(root, 'sync-control', 'state.json'), 'utf8')).writer === 'test-home');
   check('outboxStatuses includes self', outboxStatuses(root, manager.config).some((item) => item.device === 'test-home' && item.valid));
 
   // Simulate the remote device's outbox being synced into this folder.
