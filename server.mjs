@@ -356,17 +356,19 @@ async function handleApi(req, res, url) {
   if (p === '/api/sync/publish' && method === 'POST') {
     try {
       const result = await syncManager.exportOutbox();
+      const manifest = result.manifest || result.remote || null;
       return json(res, 200, {
         ok: true,
-        outbox: {
-          device: result.manifest.device,
-          revision: result.manifest.revision,
-          db_sha256: result.manifest.db_sha256,
-          db_bytes: result.manifest.db_bytes,
-          counts: result.manifest.counts,
-          written_at: result.manifest.written_at,
-        },
-        legacy: result.legacy,
+        skipped: Boolean(result.skipped),
+        outbox: manifest ? {
+          device: manifest.device,
+          revision: manifest.revision,
+          db_sha256: manifest.db_sha256,
+          db_bytes: manifest.db_bytes,
+          counts: manifest.counts,
+          written_at: manifest.written_at,
+        } : null,
+        legacy: result.legacy || null,
       });
     } catch (error) {
       throw new HttpError(error.status || 409, error.message);

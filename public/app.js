@@ -2152,7 +2152,11 @@ document.addEventListener('click', async (event) => {
   if (action === 'sync-publish') {
     try {
       const result = await api('/api/sync/publish', { method: 'POST' });
-      toast(`Snapshot опубликован: rev ${result.outbox?.revision ?? '?'}`, 'ok');
+      if (result.skipped) {
+        toast(`Snapshot не нужен: ${result.outbox?.device || 'второй ПК'} уже актуален`, 'ok');
+      } else {
+        toast(`Snapshot опубликован: rev ${result.outbox?.revision ?? '?'}`, 'ok');
+      }
       await refreshSync(true);
     } catch (error) {
       toast(error.message, 'err');

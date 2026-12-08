@@ -58,9 +58,8 @@ try {
   check('readOutbox hash', read?.actual_sha256 === result.manifest.db_sha256);
   check('readOutbox counts', read?.counts?.ideas === 2 && read?.counts?.attachments === 1);
   check('outbox revision positive', Number(result.manifest.revision) > 0);
-  check('legacy control state written', existsSync(join(root, 'sync-control', 'state.json')));
-  check('legacy snapshot written', existsSync(join(root, 'sync-control', 'db-snapshot.db')));
-  check('legacy state writer', JSON.parse(readFileSync(join(root, 'sync-control', 'state.json'), 'utf8')).writer === 'test-home');
+  check('legacy control state not written', !existsSync(join(root, 'sync-control', 'state.json')));
+  check('legacy snapshot not written', !existsSync(join(root, 'sync-control', 'db-snapshot.db')));
   check('outboxStatuses includes self', outboxStatuses(root, manager.config).some((item) => item.device === 'test-home' && item.valid));
 
   // Simulate the remote device's outbox being synced into this folder.
@@ -75,6 +74,13 @@ try {
   const remoteRead = manager.readRemoteOutbox();
   check('remote outbox selected', remoteRead?.device === 'test-work');
   check('remote outbox revision', Number(remoteRead?.revision) === Number(manifest.revision));
+
+  // A clean local DB must not publish a duplicate snapshot over a newer/equal
+  // remote outbox: VACUUM hashes differ between machines for identical data.
+  const skipped = await manager.exportOutbox();
+  check('skips publish when remote outbox is current', skipped.skipped === true);
+  check('removes redundant self outbox', !existsSync(paths.dir));
+  check('keeps remote outbox', existsSync(remote.manifest));
 } finally {
   db.close();
 }
