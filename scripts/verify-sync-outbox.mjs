@@ -82,12 +82,93 @@ try {
   );
   check('auto is check when outbox already applied', auto.direction === 'check');
 
+  const old = new Date(Date.now() - 60000).toISOString();
+  const future = new Date(Date.now() + 60000).toISOString();
+  const pullDecision = manager.decideAuto(
+    { counts: { projects: 1, ideas: 2, attachments: 1, links: 1 }, activityMax: old },
+    { revision: 1, syncedActivityAt: old },
+    { device: 'test-work', counts: manifest.counts, dirty: false, last_activity_at: now, updated_at: now },
+    { revision: 1, updated_at: old },
+  );
+  check('auto pulls newer outbox offline', pullDecision.direction === 'pull' && pullDecision.offline === true);
+
+  const pushDecision = manager.decideAuto(
+    { counts: { projects: 1, ideas: 2, attachments: 1, links: 1 }, activityMax: future },
+    { revision: 2, syncedActivityAt: now },
+    { device: 'test-work', counts: manifest.counts, dirty: false, last_activity_at: now, updated_at: now },
+    { revision: 2, updated_at: now },
+  );
+  check('auto pushes local changes to outbox offline', pushDecision.direction === 'push' && pushDecision.offline === true);
+
+  const conflictDecision = manager.decideAuto(
+    { counts: { projects: 1, ideas: 2, attachments: 1, links: 1 }, activityMax: future },
+    { revision: 1, syncedActivityAt: old },
+    { device: 'test-work', counts: manifest.counts, dirty: true, last_activity_at: now, updated_at: now },
+    { revision: 1, updated_at: old },
+  );
+  check('auto conflicts when both sides changed', Boolean(conflictDecision.error));
+
   // A clean local DB must not publish a duplicate snapshot over a newer/equal
   // remote outbox: VACUUM hashes differ between machines for identical data.
   const skipped = await manager.exportOutbox();
   check('skips publish when remote outbox is current', skipped.skipped === true);
   check('removes redundant self outbox', !existsSync(paths.dir));
   check('keeps remote outbox', existsSync(remote.manifest));
+  // End-to-end offline push: no remote outbox and no live tracker. The job
+  // must publish a local outbox and complete instead of waiting for the peer.
+  const root2 = join(tmpdir(), `project-os-outbox-push-${process.pid}`);
+  rmSync(root2, { recursive: true, force: true });
+  mkdirSync(join(root2, 'local'), { recursive: true });
+  mkdirSync(join(root2, 'data'), { recursive: true });
+  writeFileSync(join(root2, 'local', 'sync.json'), `${JSON.stringify({
+    enabled: true,
+    deviceName: 'test-home',
+    remoteDevices: [{ id: 'test-work-id', name: 'test-work' }],
+    folderId: 'project-os',
+    options: { reopenDb: true, autoBackup: false, outboxSeconds: 0, waitSeconds: 1 },
+  }, null, 2)}\n`, 'utf8');
+  const dbPath2 = join(root2, 'data', 'kb.db');
+  let db2 = new DatabaseSync(dbPath2);
+  db2.exec(`
+    CREATE TABLE projects (id TEXT PRIMARY KEY);
+    CREATE TABLE ideas (id TEXT PRIMARY KEY);
+    CREATE TABLE attachments (id TEXT PRIMARY KEY);
+    CREATE TABLE links (id TEXT PRIMARY KEY);
+    CREATE TABLE activity (id TEXT PRIMARY KEY, project_id TEXT, entity_type TEXT, entity_id TEXT, action TEXT, details TEXT, created_at TEXT);
+  `);
+  db2.prepare('INSERT INTO projects (id) VALUES (?)').run('prj_test');
+  db2.prepare('INSERT INTO ideas (id) VALUES (?)').run('idea_a');
+  db2.prepare('INSERT INTO attachments (id) VALUES (?)').run('att_a');
+  db2.prepare('INSERT INTO activity (id, project_id, entity_type, entity_id, action, details, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .run('act_1', 'prj_test', 'idea', 'idea_a', 'create', '{}', now);
+  const manager2 = new SyncManager({
+    root: root2,
+    dbPath: dbPath2,
+    openApp: () => new DatabaseSync(dbPath2),
+    getDatabase: () => db2,
+    setDatabase: (value) => { db2 = value; },
+    onMaintenance: () => {},
+    stopServer: () => {},
+    waitForDrain: async () => {},
+  });
+  manager2.prepareSetup = async () => ({
+    api: {
+      updateFolder: async () => {},
+      scan: async () => {},
+      folderStatus: async () => ({ needBytes: 0, needFiles: 0 }),
+      completion: async () => ({ completion: 100, remoteState: 'idle' }),
+    },
+    info: { myID: 'FAKE-SYNCTHING-ID' },
+  });
+  await manager2.startJob({ direction: 'auto', reopenDb: true, stopTracker: false });
+  for (let i = 0; i < 100 && manager2.job?.status === 'running'; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  check('offline push completed', manager2.job?.status === 'completed');
+  check('offline push used outbox', manager2.job?.direction === 'push' && manager2.job?.offline === true);
+  check('offline push wrote local outbox', Boolean(readOutbox(root2, manager2.config, 'test-home')?.valid));
+  check('offline push made no live request', !manager2.job?.requestId);
+  db2.close();
 } finally {
   db.close();
 }
