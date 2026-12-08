@@ -353,6 +353,33 @@ async function handleApi(req, res, url) {
     }
   }
 
+  if (p === '/api/sync/publish' && method === 'POST') {
+    try {
+      const result = await syncManager.exportOutbox();
+      return json(res, 200, {
+        ok: true,
+        outbox: {
+          device: result.manifest.device,
+          revision: result.manifest.revision,
+          db_sha256: result.manifest.db_sha256,
+          db_bytes: result.manifest.db_bytes,
+          counts: result.manifest.counts,
+          written_at: result.manifest.written_at,
+        },
+        legacy: result.legacy,
+      });
+    } catch (error) {
+      throw new HttpError(error.status || 409, error.message);
+    }
+  }
+
+  if (p === '/api/sync/outbox' && method === 'GET') {
+    return json(res, 200, {
+      items: syncManager.outboxStatuses(),
+      remote: syncManager.readRemoteOutbox(),
+    });
+  }
+
   if (p === '/api/sync/folders/suggest' && method === 'GET') {
     return json(res, 200, syncManager.suggestFolders());
   }

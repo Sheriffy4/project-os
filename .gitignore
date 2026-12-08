@@ -33,6 +33,7 @@ exports/
 !/scripts/server-status.mjs
 !/scripts/stop-server.mjs
 !/scripts/syncthing-control.mjs
+!/scripts/verify-sync-outbox.mjs
 
 *.log
 .env

@@ -951,6 +951,13 @@ function renderSync() {
     && remoteDevice?.dirty
     && (selfIdeas !== remoteIdeas || selfAttachments !== remoteAttachments),
   );
+  const outboxItems = Array.isArray(s.outbox) ? s.outbox : [];
+  const remoteOutbox = s.remoteOutbox || null;
+  const outboxRows = outboxItems.map((item) => `
+    <div class="sync-kv">
+      <span>${escapeHtml(item.device)}${item.self ? ' (этот ПК)' : ''}</span>
+      <b>${item.valid ? `rev ${escapeHtml(String(item.revision ?? 0))} · ${escapeHtml(fmtDate(item.written_at))}` : 'нет валидного snapshot'}</b>
+    </div>`).join('');
 
   main.innerHTML = `
     <div class="page-head">
@@ -1011,6 +1018,7 @@ function renderSync() {
         <div class="sync-kv"><span>Ревизия</span><b>${escapeHtml(String(lastApplied.revision ?? stateInfo.revision ?? 0))}</b></div>
         <div class="sync-kv"><span>Последняя синхронизация</span><b>${lastApplied.syncedAt ? escapeHtml(fmtDate(lastApplied.syncedAt)) : '—'}</b></div>
         <div class="sync-kv"><span>SHA-256</span><code>${escapeHtml((lastApplied.dbSha256 || '').slice(0, 16) || '—')}</code></div>
+        <div class="sync-kv"><span>Outbox {remoteOutbox ? escapeHtml(remoteOutbox.device) : 'второго ПК'}</span><b>${remoteOutbox?.valid ? `rev ${escapeHtml(String(remoteOutbox.revision ?? 0))} · ${escapeHtml(fmtDate(remoteOutbox.written_at))}` : 'нет'}</b></div>
         ${s.currentSummary?.counts ? `<div class="hint">${s.currentSummary.counts.projects} проектов · ${s.currentSummary.counts.ideas} записей · ${s.currentSummary.counts.attachments} вложений</div>` : ''}
       </div>
     </div>
@@ -1018,6 +1026,7 @@ function renderSync() {
       <h2>Синхронизировать</h2>
       <form id="sync-run-form" class="sync-run-form">
         <button class="btn accent" type="submit" ${!running || job?.status === 'running' || !cfg.enabled || s.maintenance || diverged ? 'disabled' : ''}>${diverged ? 'Нужно слияние' : 'Синхронизировать'}</button>
+        <button class="btn ghost" type="button" data-action="sync-publish" ${job?.status === 'running' || !cfg.enabled || s.maintenance ? 'disabled' : ''}>Опубликовать snapshot</button>
         ${s.maintenance ? '<button class="btn ghost" type="button" data-action="sync-reopen">Открыть базу</button>' : ''}
         <details class="sync-advanced">
           <summary>Дополнительно: направление и перезапись</summary>
@@ -1030,10 +1039,15 @@ function renderSync() {
           <label class="check-item"><input type="checkbox" name="force"> Разрешить перезапись при конфликте</label>
         </details>
       </form>
-      <div class="hint">Одна кнопка: приложение само определит, откуда забрать базу. Если обе базы менялись, синхронизация остановится, чтобы не потерять данные. Обычно нажимайте кнопку на ПК, который должен получить данные.</div>
+      <div class="hint">Одна кнопка: приложение само определит, откуда забрать базу. Если второй ПК выключен, применится последний outbox-snapshot; свои изменения сохранятся в outbox. Если обе базы менялись, синхронизация остановится, чтобы не потерять данные.</div>
       <div class="hint">Перед синхронизацией остановите ИИ-агентов и Blender. База будет закрыта, затем открыта по настройке.</div>
       ${!cfg.enabled ? '<div class="file-warning compact"><div>Синхронизация выключена. Включите её в настройках ниже.</div></div>' : ''}
       ${remoteRows ? '' : '<div class="file-warning compact"><div>Добавьте Device ID второго ПК, иначе доставку нельзя подтвердить.</div></div>'}
+    </div>
+    <div class="panel">
+      <h2>Outbox</h2>
+      ${outboxRows || '<div class="hint">Outbox ещё не публиковался. Нажмите «Опубликовать snapshot».</div>'}
+      <div class="hint">Snapshot пишется в <code>sync-control/outbox/&lt;device&gt;/</code> и синхронизируется Syncthing. Второй ПК может применить его без запущенного первого.</div>
     </div>
     ${renderSyncJob(job)}
     ${job?.status === 'completed' && !s.maintenance ? '<div class="panel"><button class="btn accent" data-action="sync-reload">Обновить данные трекера</button></div>' : ''}
@@ -2133,6 +2147,16 @@ document.addEventListener('click', async (event) => {
   }
   if (action === 'sync-refresh') {
     await refreshSync();
+    return;
+  }
+  if (action === 'sync-publish') {
+    try {
+      const result = await api('/api/sync/publish', { method: 'POST' });
+      toast(`Snapshot опубликован: rev ${result.outbox?.revision ?? '?'}`, 'ok');
+      await refreshSync(true);
+    } catch (error) {
+      toast(error.message, 'err');
+    }
     return;
   }
   if (action === 'copy-sync-id') {
