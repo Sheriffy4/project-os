@@ -74,6 +74,13 @@ try {
   const remoteRead = manager.readRemoteOutbox();
   check('remote outbox selected', remoteRead?.device === 'test-work');
   check('remote outbox revision', Number(remoteRead?.revision) === Number(manifest.revision));
+  const auto = manager.decideAuto(
+    { counts: { projects: 1, ideas: 2, attachments: 1, links: 1 }, activityMax: now },
+    { revision: Number(manifest.revision), syncedActivityAt: now },
+    { device: 'test-work', counts: manifest.counts, dirty: true, last_activity_at: now, updated_at: new Date().toISOString() },
+    { revision: Number(manifest.revision), updated_at: now },
+  );
+  check('auto is check when outbox already applied', auto.direction === 'check');
 
   // A clean local DB must not publish a duplicate snapshot over a newer/equal
   // remote outbox: VACUUM hashes differ between machines for identical data.
