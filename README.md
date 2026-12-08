@@ -340,12 +340,12 @@ npm run syncthing -- status
 #### Outbox
 
 - Каждый ПК публикует `sync-control/outbox/<device>/manifest.json` + `db-snapshot.db`; snapshot несёт `revision`, `db_sha256`, `counts`, `written_at`.
-- Публикация происходит при старте трекера, при push, при остановке и по таймеру `outboxSeconds` (по умолчанию 300 с).
+- Публикация происходит при старте трекера, при push и по таймеру `outboxSeconds` (по умолчанию 300 с). При остановке snapshot пишется только если нет более свежего outbox второго ПК.
 - Второй ПК при «Синхронизировать» сначала ищет outbox, проверяет SHA-256 и применяет его без запроса к живому первому ПК.
 - Свои изменения каждый ПК пишет в `sync-control/outbox/work/` или `.../home/`; второй применит их при следующем запуске.
 - Live request используется только когда второй трекер реально онлайн и outbox нет.
-- Конфликт определяется по `revision` / `db_sha256` / ID, а не только по `dirty`. Если обе базы менялись, outbox не заменяет merge: синхронизация остановится.
-- Кнопка **«Опубликовать snapshot»** пишет outbox вручную, не закрывая базу.
+- Конфликт определяется по `revision` / `db_sha256` / ID, а не только по `dirty`. Если обе базы менялись, outbox не заменяет merge: синхронизация остановится. `VACUUM` может дать разный `db_sha256` для одинаковых данных; снимки с совпадающими `counts` и `activity_max` считаются одним состоянием.
+- Кнопка **«Опубликовать snapshot»** пишет outbox вручную, не закрывая базу. Если outbox второго ПК уже содержит то же состояние, публикация пропускается.
 - Проверка: `npm run verify:sync-outbox`.
 
 Настройки синхронизации хранятся локально в `local/sync.json`, общие состояния — в `sync-control/` внутри синхронизируемой папки. `.stignore` создаётся автоматически и исключает `.git`, `backups`, `local`, `node_modules`, временные файлы, `data/server.lock`, `data/*.db`, `sync-control/db-snapshot.db` и WAL/SHM. Код трекера (`lib`, `public`, `scripts`, `server.mjs`, `package.json`, `README.md`, `*.cmd/*.ps1/*.vbs`) тоже исключён из Syncthing: обновляйте код через `git pull`, а Syncthing оставьте для данных и `sync-control/outbox`.
