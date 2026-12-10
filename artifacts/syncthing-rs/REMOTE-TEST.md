@@ -29,7 +29,7 @@ Rust не нужен, в архиве готовые exe.
 
 ```toml
 device_name = "home"
-listen = "quic://127.0.0.1:22951"
+listen = "quic://0.0.0.0:22951"
 
 [api]
 address = "127.0.0.1:8385"
