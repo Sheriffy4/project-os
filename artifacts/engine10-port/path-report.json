@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-11-23T19:19:22.283Z",
+  "url": "http://localhost:5182/",
+  "checks": [
+    {
+      "name": "path backend is available",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "path pipeline reports no fallback",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "pathMode starts",
+      "ok": true,
+      "details": "{\"ok\":true,\"stats\":{\"mode\":true,\"supported\":true,\"active\":false,\"spp\":0,\"goal\":8,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":0,\"height\":0,\"areaLights\":0,\"areaLightPower\":0,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}}"
+    },
+    {
+      "name": "accumulated the requested SPP",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":true,\"spp\":8,\"goal\":8,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":395.90000000596046,\"width\":320,\"height\":200,\"areaLights\":15,\"areaLightPower\":1.1918242805277575,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}"
+    },
+    {
+      "name": "path is active and has a GPU time",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":true,\"spp\":8,\"goal\":8,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":395.90000000596046,\"width\":320,\"height\":200,\"areaLights\":15,\"areaLightPower\":1.1918242805277575,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}"
+    },
+    {
+      "name": "path internal width is capped",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":true,\"spp\":8,\"goal\":8,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":395.90000000596046,\"width\":320,\"height\":200,\"areaLights\":15,\"areaLightPower\":1.1918242805277575,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}"
+    },
+    {
+      "name": "path snapshot is not black",
+      "ok": true,
+      "details": "{\"mean\":71.2,\"max\":120.1,\"dark\":0.001}"
+    },
+    {
+      "name": "path snapshot has tonal contrast",
+      "ok": true,
+      "details": 26.9
+    },
+    {
+      "name": "path snapshot is upright (sky above ground)",
+      "ok": true,
+      "details": "99.0 / 66.7"
+    },
+    {
+      "name": "path has no console errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "denoise lowers high-frequency noise",
+      "ok": true,
+      "details": "{\"off\":5.640548589341693,\"on\":2.5049111807732496}"
+    },
+    {
+      "name": "scene OBJ exports",
+      "ok": true,
+      "details": "{\"ok\":true,\"bytes\":87809,\"stats\":{\"vertices\":679,\"faces\":1308,\"triangles\":1308,\"quads\":654,\"format\":\"obj\",\"islands\":\"all\",\"minIslandShare\":0.02,\"grid\":33,\"res\":32,\"step\":0.6070967741935483,\"ms\":1339.3999999985099,\"target\":{\"start\":1,\"count\":249,\"object\":null,\"mode\":\"range\"},\"bbox\":{\"min\":[-8.66,-0.78,-14.66],\"max\":[10.16,5.18,3.4102980919658425]},\"components\":14,\"keptComponents\":14,\"boundaryEdges\":0,\"nonManifoldEdges\":5,\"closed\":true,\"watertight\":false,\"volume\":34.105093243104484,\"euler\":30,\"boundsMin\":[-8.173966407775879,-0.5909700989723206,-14.576732635498047],\"boundsMax\":[9.673966407775879,5.036693572998047,2.617238759994507],\"topology\":{\"vertices\":679,\"triangles\":1308,\"components\":14,\"keptComponents\":14,\"boundaryEdges\":0,\"nonManifoldEdges\":5,\"closed\":true,\"watertight\":false,\"volume\":34.105093243104484,\"boundsMin\":[-8.173966407775879,-0.5909700989723206,-14.576732635498047],\"boundsMax\":[9.673966407775879,5.036693572998047,2.617238759994507],\"euler\":30},\"cappedBoundarySamples\":0,\"flippedTriangles\":56,\"flood\":null,\"warnings\":[\"lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render\"]}}"
+    },
+    {
+      "name": "scene OBJ skips the infinite ground",
+      "ok": true,
+      "details": "lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render | Экспорт статической скомпилированной сцены: анимация и частицы не запекаются."
+    },
+    {
+      "name": "scene OBJ has faces",
+      "ok": true,
+      "details": "{\"vertices\":679,\"faces\":1308,\"triangles\":1308,\"quads\":654,\"format\":\"obj\",\"islands\":\"all\",\"minIslandShare\":0.02,\"grid\":33,\"res\":32,\"step\":0.6070967741935483,\"ms\":1339.3999999985099,\"target\":{\"start\":1,\"count\":249,\"object\":null,\"mode\":\"range\"},\"bbox\":{\"min\":[-8.66,-0.78,-14.66],\"max\":[10.16,5.18,3.4102980919658425]},\"components\":14,\"keptComponents\":14,\"boundaryEdges\":0,\"nonManifoldEdges\":5,\"closed\":true,\"watertight\":false,\"volume\":34.105093243104484,\"euler\":30,\"boundsMin\":[-8.173966407775879,-0.5909700989723206,-14.576732635498047],\"boundsMax\":[9.673966407775879,5.036693572998047,2.617238759994507],\"topology\":{\"vertices\":679,\"triangles\":1308,\"components\":14,\"keptComponents\":14,\"boundaryEdges\":0,\"nonManifoldEdges\":5,\"closed\":true,\"watertight\":false,\"volume\":34.105093243104484,\"boundsMin\":[-8.173966407775879,-0.5909700989723206,-14.576732635498047],\"boundsMax\":[9.673966407775879,5.036693572998047,2.617238759994507],\"euler\":30},\"cappedBoundarySamples\":0,\"flippedTriangles\":56,\"flood\":null,\"warnings\":[\"lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render\"]}"
+    },
+    {
+      "name": "scene OBJ round-trips through the engine importer",
+      "ok": true,
+      "details": "{\"error\":\"\",\"parts\":7}"
+    },
+    {
+      "name": "single-object OBJ exports",
+      "ok": true,
+      "details": "{\"ok\":true,\"stats\":{\"vertices\":584,\"faces\":1168,\"triangles\":1168,\"quads\":584,\"format\":\"obj\",\"islands\":\"largest\",\"minIslandShare\":0.02,\"grid\":25,\"res\":24,\"step\":0.08608695652173913,\"ms\":190.59999999403954,\"target\":{\"start\":1,\"count\":35,\"object\":null,\"mode\":\"range\"},\"bbox\":{\"min\":[0.6707085788066613,-0.10999999999999993,1.0150424786162195],\"max\":[1.6173114111957192,1.87,1.7481848411647722]},\"components\":2,\"keptComponents\":1,\"boundaryEdges\":0,\"nonManifoldEdges\":1,\"closed\":true,\"watertight\":false,\"volume\":0.24628891319666574,\"euler\":1,\"boundsMin\":[0.7368678450584412,-0.031771738082170486,1.0791399478912354],\"boundsMax\":[1.5564724206924438,1.8157228231430054,1.6548535823822021],\"topology\":{\"vertices\":584,\"triangles\":1168,\"components\":2,\"keptComponents\":1,\"boundaryEdges\":0,\"nonManifoldEdges\":1,\"closed\":true,\"watertight\":false,\"volume\":0.24628891319666574,\"boundsMin\":[0.7368678450584412,-0.031771738082170486,1.0791399478912354],\"boundsMax\":[1.5564724206924438,1.8157228231430054,1.6548535823822021],\"euler\":1},\"cappedBoundarySamples\":0,\"flippedTriangles\":12,\"flood\":{\"components\":2,\"keptSize\":403,\"removed\":1},\"warnings\":[\"lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render\",\"flood fill kept 1 of 2 negative components (403 samples)\"]}}"
+    },
+    {
+      "name": "single-object OBJ is smaller than the scene",
+      "ok": true,
+      "details": "1168 < 1308"
+    },
+    {
+      "name": "leaving path mode clears the active flag",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "sun test cartridge loads",
+      "ok": true,
+      "details": "{\"ok\":true,\"errors\":[]}"
+    },
+    {
+      "name": "sun test path starts",
+      "ok": true,
+      "details": "{\"ok\":true,\"stats\":{\"mode\":true,\"supported\":true,\"active\":false,\"spp\":0,\"goal\":4,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":320,\"height\":200,\"areaLights\":15,\"areaLightPower\":1.2082940628277468,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}}"
+    },
+    {
+      "name": "visible sun is projected inside the frame",
+      "ok": true,
+      "details": "{\"sunUv\":[0.5,0.0902341976761818],\"sunVisible\":1}"
+    },
+    {
+      "name": "pathMode fails cleanly without WebGPU",
+      "ok": true,
+      "details": "{\"ok\":false,\"reason\":\"WebGPU path tracer недоступен; нужен ?renderer=webgpu\",\"stats\":{\"mode\":false,\"supported\":false,\"active\":false,\"spp\":0,\"goal\":64,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":0,\"height\":0,\"areaLights\":0,\"areaLightPower\":0,\"areaLightCap\":64,\"areaLightDropped\":0,\"busy\":false,\"fallback\":\"\"}}"
+    }
+  ],
+  "ok": true
+}

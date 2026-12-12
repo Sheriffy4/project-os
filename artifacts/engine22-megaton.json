@@ -1,0 +1,1080 @@
+{
+  "format": "argus.cartridge",
+  "version": 1,
+  "title": "MEGATON · wide clay diorama",
+  "description": "Широкая диорама Megaton: посёлок, вода-башня, машина, шины, жители, мезы и валуны. Адаптация под 64 объекта.",
+  "render": {
+    "mode": "path",
+    "maxBounces": 6,
+    "maxSamples": 16,
+    "seed": 4242,
+    "resolutionScale": 0.85,
+    "strips": 4,
+    "post": {
+      "denoise": true,
+      "denoisePasses": 3,
+      "denoiseUntilSpp": 64,
+      "tonemap": "aces",
+      "bloom": 0.18,
+      "bloomThreshold": 2.4,
+      "godRays": 0,
+      "vignette": 0.22
+    }
+  },
+  "environment": {
+    "preset": "desert",
+    "sky": "#b9c2c9",
+    "intensity": 0.7,
+    "fog": {
+      "color": "#c3c4c0",
+      "near": 45,
+      "far": 140
+    }
+  },
+  "camera": {
+    "position": [
+      0.5,
+      13.5,
+      25
+    ],
+    "target": [
+      -0.5,
+      1.1,
+      -1.2
+    ],
+    "fov": 40,
+    "exposure": 0.95,
+    "aperture": 0.02,
+    "focusDistance": 27
+  },
+  "sun": {
+    "position": [
+      -16,
+      20,
+      10
+    ],
+    "color": "#ffe9c6",
+    "intensity": 3.1,
+    "angularRadius": 2.6
+  },
+  "materials": [
+    {
+      "id": "silt",
+      "color": "#9b7450",
+      "roughness": 0.96,
+      "metalness": 0,
+      "texture": "sand",
+      "repeat": 24,
+      "clay": 0.4,
+      "dust": 0.25,
+      "dustColor": "#bf9a6c",
+      "sss": 0.2,
+      "fingerprintScale": 22
+    },
+    {
+      "id": "sandstone",
+      "color": "#c9a06a",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clay": 0.3,
+      "dust": 0.2
+    },
+    {
+      "id": "boulder_mat",
+      "color": "#8a6a4a",
+      "roughness": 0.94,
+      "metalness": 0,
+      "clay": 0.35,
+      "sss": 0.32,
+      "sssColor": "#d89a6a",
+      "dust": 0.3
+    },
+    {
+      "id": "shack_red",
+      "color": "#a55a3a",
+      "roughness": 0.86,
+      "metalness": 0.05,
+      "clay": 0.5,
+      "sss": 0.2,
+      "sssColor": "#ff5a2a",
+      "dust": 0.3,
+      "fingerprintScale": 26
+    },
+    {
+      "id": "shack_teal",
+      "color": "#5e8a82",
+      "roughness": 0.86,
+      "metalness": 0.04,
+      "clay": 0.4,
+      "dust": 0.3,
+      "fingerprintScale": 26
+    },
+    {
+      "id": "shack_ochre",
+      "color": "#b0894c",
+      "roughness": 0.88,
+      "metalness": 0.03,
+      "clay": 0.42,
+      "dust": 0.35,
+      "fingerprintScale": 24
+    },
+    {
+      "id": "car",
+      "color": "#8a5a3a",
+      "roughness": 0.8,
+      "metalness": 0.15,
+      "clay": 0.3,
+      "dust": 0.28
+    },
+    {
+      "id": "tire",
+      "color": "#2a2a24",
+      "roughness": 0.95,
+      "metalness": 0.05
+    },
+    {
+      "id": "skin",
+      "color": "#d29a6a",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clay": 0.5,
+      "sss": 0.62,
+      "sssColor": "#ff6a3a",
+      "dust": 0.14,
+      "fingerprintScale": 26
+    },
+    {
+      "id": "steel",
+      "color": "#8a7c6a",
+      "roughness": 0.78,
+      "metalness": 0.4,
+      "dust": 0.3
+    },
+    {
+      "id": "track",
+      "color": "#7d6046",
+      "roughness": 0.97,
+      "metalness": 0,
+      "texture": "gravel",
+      "repeat": 10,
+      "clay": 0.3
+    },
+    {
+      "id": "lamp",
+      "color": "#ffd9a0",
+      "roughness": 0.5,
+      "metalness": 0,
+      "emission": {
+        "color": "#ffd9a0",
+        "strength": 4
+      }
+    }
+  ],
+  "ground": {
+    "size": 112,
+    "material": "silt",
+    "relief": 0.6
+  },
+  "objects": [
+    {
+      "id": "main_shack",
+      "mesh": "hangar",
+      "material": "shack_red",
+      "position": [
+        2.5,
+        0,
+        -1.5
+      ],
+      "scale": [
+        1.4,
+        1.25,
+        1.3
+      ],
+      "rotationY": -14
+    },
+    {
+      "id": "annex_west",
+      "mesh": "hangar",
+      "material": "shack_ochre",
+      "position": [
+        -3.8,
+        0,
+        -2.6
+      ],
+      "scale": [
+        0.75,
+        0.8,
+        0.8
+      ],
+      "rotationY": -26
+    },
+    {
+      "id": "annex_east",
+      "mesh": "hangar",
+      "material": "shack_teal",
+      "position": [
+        7.3,
+        0,
+        -1.8
+      ],
+      "scale": [
+        0.62,
+        0.66,
+        0.62
+      ],
+      "rotationY": -58
+    },
+    {
+      "id": "barter_stall",
+      "mesh": "hangar",
+      "material": "shack_ochre",
+      "position": [
+        -6.8,
+        0,
+        2.6
+      ],
+      "scale": [
+        0.56,
+        0.54,
+        0.56
+      ],
+      "rotationY": 28
+    },
+    {
+      "id": "back_shed",
+      "mesh": "hangar",
+      "material": "shack_teal",
+      "position": [
+        -1.8,
+        0,
+        -7.4
+      ],
+      "scale": [
+        0.6,
+        0.64,
+        0.58
+      ],
+      "rotationY": 8
+    },
+    {
+      "id": "water_tower",
+      "mesh": "water_tower",
+      "material": "steel",
+      "position": [
+        -5,
+        0,
+        -0.7
+      ],
+      "scale": [
+        0.95,
+        1.1,
+        0.95
+      ],
+      "rotationY": 12
+    },
+    {
+      "id": "rust_car",
+      "mesh": "car",
+      "material": "car",
+      "position": [
+        -5.5,
+        0,
+        5.6
+      ],
+      "rotationY": 40
+    },
+    {
+      "id": "tire_a",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        -2.5,
+        0,
+        6.3
+      ]
+    },
+    {
+      "id": "tire_b",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        -7.2,
+        0,
+        4.2
+      ]
+    },
+    {
+      "id": "tire_c",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        4.8,
+        0,
+        5.9
+      ]
+    },
+    {
+      "id": "tire_d",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        -3.8,
+        0,
+        3.5
+      ]
+    },
+    {
+      "id": "hero_a",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        0.2,
+        0,
+        3
+      ],
+      "rotationY": 20
+    },
+    {
+      "id": "hero_b",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        -4.8,
+        0,
+        2
+      ],
+      "rotationY": 140
+    },
+    {
+      "id": "hero_c",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        2.1,
+        0,
+        4.3
+      ],
+      "rotationY": -30
+    },
+    {
+      "id": "hero_d",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        -1.4,
+        0,
+        1.6
+      ],
+      "rotationY": 60
+    },
+    {
+      "id": "drum_a",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        4.5,
+        0,
+        2.3
+      ],
+      "rotationY": 8
+    },
+    {
+      "id": "drum_b",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        5.3,
+        0,
+        2.4
+      ],
+      "rotationY": 110
+    },
+    {
+      "id": "drum_c",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        -5.9,
+        0,
+        3.4
+      ],
+      "rotationY": 22
+    },
+    {
+      "id": "crate_a",
+      "mesh": "crate",
+      "material": "shack_ochre",
+      "position": [
+        6.7,
+        0,
+        2.9
+      ],
+      "rotationY": 11
+    },
+    {
+      "id": "crate_b",
+      "mesh": "crate",
+      "material": "shack_red",
+      "position": [
+        -2.4,
+        0,
+        3
+      ],
+      "rotationY": -24
+    },
+    {
+      "id": "crate_c",
+      "mesh": "crate",
+      "material": "shack_teal",
+      "position": [
+        -3.4,
+        0,
+        2.7
+      ],
+      "rotationY": 24
+    },
+    {
+      "id": "fence_east",
+      "mesh": "fence",
+      "material": "steel",
+      "position": [
+        8.4,
+        0,
+        1.2
+      ],
+      "scale": [
+        1.65,
+        1,
+        1
+      ],
+      "rotationY": 112
+    },
+    {
+      "id": "fence_west",
+      "mesh": "fence",
+      "material": "steel",
+      "position": [
+        -7,
+        0,
+        5.2
+      ],
+      "scale": [
+        1.4,
+        1,
+        1
+      ],
+      "rotationY": -24
+    },
+    {
+      "id": "fence_garden",
+      "mesh": "fence",
+      "material": "steel",
+      "position": [
+        3.5,
+        0,
+        4.4
+      ],
+      "scale": [
+        1.15,
+        0.8,
+        1
+      ],
+      "rotationY": 8
+    },
+    {
+      "id": "mesa_cut_west",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        -16,
+        -0.6,
+        -10
+      ],
+      "scale": [
+        5.8,
+        4.6,
+        7.6
+      ],
+      "rotationY": -28
+    },
+    {
+      "id": "mesa_hill_west",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        -22,
+        -0.9,
+        -18
+      ],
+      "scale": [
+        7.3,
+        5.6,
+        10.2
+      ],
+      "rotationY": 26
+    },
+    {
+      "id": "mesa_cut_east",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        16.5,
+        -0.55,
+        -16
+      ],
+      "scale": [
+        6.8,
+        6.4,
+        7.1
+      ],
+      "rotationY": -93
+    },
+    {
+      "id": "mesa_far",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        -6.5,
+        -0.8,
+        -28
+      ],
+      "scale": [
+        6.9,
+        5.8,
+        5.3
+      ],
+      "rotationY": -128
+    },
+    {
+      "id": "mesa_right",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        14,
+        -0.4,
+        -6
+      ],
+      "scale": [
+        5,
+        3.5,
+        6
+      ],
+      "rotationY": 32
+    },
+    {
+      "id": "boulder_a",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        -6.5,
+        0,
+        6.5
+      ],
+      "scale": [
+        1.4,
+        1.3,
+        1.4
+      ]
+    },
+    {
+      "id": "boulder_b",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        8.3,
+        0,
+        7
+      ],
+      "scale": [
+        1.3,
+        1.1,
+        1.35
+      ]
+    },
+    {
+      "id": "boulder_c",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        3,
+        0,
+        7
+      ],
+      "scale": [
+        0.7,
+        0.6,
+        0.72
+      ]
+    },
+    {
+      "id": "boulder_d",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        -9,
+        0,
+        0.5
+      ],
+      "scale": [
+        1,
+        0.9,
+        1.02
+      ]
+    },
+    {
+      "id": "boulder_e",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        6.1,
+        0,
+        6.8
+      ],
+      "scale": [
+        0.6,
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "boulder_f",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        -11,
+        0,
+        6
+      ],
+      "scale": [
+        1.2,
+        1.05,
+        1.2
+      ]
+    },
+    {
+      "id": "lane",
+      "mesh": "road",
+      "material": "track",
+      "position": [
+        0.5,
+        0.03,
+        6
+      ],
+      "scale": [
+        1.2,
+        1,
+        0.95
+      ],
+      "rotationY": 13
+    },
+    {
+      "id": "north_hangar",
+      "mesh": "hangar",
+      "material": "shack_red",
+      "position": [
+        -8.5,
+        0,
+        -5
+      ],
+      "scale": [
+        0.95,
+        0.9,
+        0.95
+      ],
+      "rotationY": 24
+    },
+    {
+      "id": "east_annex",
+      "mesh": "hangar",
+      "material": "shack_teal",
+      "position": [
+        10.2,
+        0,
+        -4
+      ],
+      "scale": [
+        0.8,
+        0.82,
+        0.8
+      ],
+      "rotationY": -42
+    },
+    {
+      "id": "south_shed",
+      "mesh": "hangar",
+      "material": "shack_ochre",
+      "position": [
+        -1.6,
+        0,
+        9.5
+      ],
+      "scale": [
+        0.62,
+        0.68,
+        0.62
+      ],
+      "rotationY": 12
+    },
+    {
+      "id": "back_shed_2",
+      "mesh": "hangar",
+      "material": "shack_red",
+      "position": [
+        4.8,
+        0,
+        -8
+      ],
+      "scale": [
+        0.55,
+        0.58,
+        0.55
+      ],
+      "rotationY": -8
+    },
+    {
+      "id": "tower_back",
+      "mesh": "water_tower",
+      "material": "steel",
+      "position": [
+        -11.5,
+        0,
+        -8.5
+      ],
+      "scale": [
+        0.7,
+        0.82,
+        0.7
+      ],
+      "rotationY": 21
+    },
+    {
+      "id": "antenna_east",
+      "mesh": "antenna",
+      "material": "steel",
+      "position": [
+        8,
+        2.3,
+        0.5
+      ],
+      "scale": [
+        0.6,
+        0.7,
+        0.6
+      ],
+      "rotationY": 18
+    },
+    {
+      "id": "fence_north",
+      "mesh": "fence",
+      "material": "steel",
+      "position": [
+        -4,
+        0,
+        -9.5
+      ],
+      "scale": [
+        1.5,
+        0.9,
+        1
+      ],
+      "rotationY": 7
+    },
+    {
+      "id": "fence_south",
+      "mesh": "fence",
+      "material": "steel",
+      "position": [
+        5.8,
+        0,
+        9.2
+      ],
+      "scale": [
+        1.3,
+        0.85,
+        1
+      ],
+      "rotationY": -18
+    },
+    {
+      "id": "rock_extra_0",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        -10,
+        0,
+        8
+      ],
+      "scale": [
+        0.7,
+        0.55,
+        0.75
+      ]
+    },
+    {
+      "id": "rock_extra_1",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        -4.8,
+        0,
+        9.4
+      ],
+      "scale": [
+        0.8999999999999999,
+        0.7000000000000001,
+        0.75
+      ],
+      "rotationY": 24
+    },
+    {
+      "id": "rock_extra_2",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        0.40000000000000036,
+        0,
+        8
+      ],
+      "scale": [
+        1.1,
+        0.55,
+        0.75
+      ],
+      "rotationY": 48
+    },
+    {
+      "id": "rock_extra_3",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        5.600000000000001,
+        0,
+        9.4
+      ],
+      "scale": [
+        0.7,
+        0.7000000000000001,
+        0.75
+      ],
+      "rotationY": 72
+    },
+    {
+      "id": "rock_extra_4",
+      "mesh": "boulder",
+      "material": "boulder_mat",
+      "position": [
+        10.8,
+        0,
+        8
+      ],
+      "scale": [
+        0.8999999999999999,
+        0.55,
+        0.75
+      ],
+      "rotationY": 96
+    },
+    {
+      "id": "drum_extra_0",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        3.5,
+        0,
+        3.2
+      ],
+      "scale": [
+        0.8,
+        0.85,
+        0.8
+      ]
+    },
+    {
+      "id": "drum_extra_1",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        4.3,
+        0,
+        3.2
+      ],
+      "scale": [
+        0.8,
+        0.85,
+        0.8
+      ],
+      "rotationY": 17
+    },
+    {
+      "id": "drum_extra_2",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        3.5,
+        0,
+        3.9000000000000004
+      ],
+      "scale": [
+        0.8,
+        0.85,
+        0.8
+      ],
+      "rotationY": 34
+    },
+    {
+      "id": "drum_extra_3",
+      "mesh": "barrel",
+      "material": "steel",
+      "position": [
+        4.3,
+        0,
+        3.9000000000000004
+      ],
+      "scale": [
+        0.8,
+        0.85,
+        0.8
+      ],
+      "rotationY": 51
+    },
+    {
+      "id": "crate_extra_0",
+      "mesh": "crate",
+      "material": "shack_ochre",
+      "position": [
+        -4.5,
+        0,
+        4.2
+      ],
+      "scale": [
+        0.75,
+        0.6,
+        0.75
+      ]
+    },
+    {
+      "id": "crate_extra_1",
+      "mesh": "crate",
+      "material": "shack_teal",
+      "position": [
+        -5.2,
+        0,
+        4.8
+      ],
+      "scale": [
+        0.75,
+        0.6,
+        0.75
+      ],
+      "rotationY": 19
+    },
+    {
+      "id": "crate_extra_2",
+      "mesh": "crate",
+      "material": "shack_ochre",
+      "position": [
+        -5.9,
+        0,
+        4.2
+      ],
+      "scale": [
+        0.75,
+        0.6,
+        0.75
+      ],
+      "rotationY": 38
+    },
+    {
+      "id": "tire_extra_a",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        2.4,
+        0,
+        7.5
+      ],
+      "rotationY": 14
+    },
+    {
+      "id": "tire_extra_b",
+      "mesh": "tire",
+      "material": "tire",
+      "position": [
+        -6.8,
+        0,
+        7.2
+      ],
+      "rotationY": -22
+    },
+    {
+      "id": "humanoid_extra",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        3.2,
+        0,
+        1.6
+      ],
+      "rotationY": 120
+    },
+    {
+      "id": "humanoid_extra_2",
+      "mesh": "humanoid",
+      "material": "skin",
+      "position": [
+        -3.2,
+        0,
+        6.2
+      ],
+      "rotationY": -50
+    },
+    {
+      "id": "mesa_left_near",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        -17,
+        -0.5,
+        3
+      ],
+      "scale": [
+        4.2,
+        3.6,
+        5.2
+      ],
+      "rotationY": 12
+    },
+    {
+      "id": "mesa_right_near",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        17,
+        -0.5,
+        2
+      ],
+      "scale": [
+        4.6,
+        4,
+        5.6
+      ],
+      "rotationY": -34
+    },
+    {
+      "id": "mesa_back",
+      "mesh": "mesa",
+      "material": "sandstone",
+      "position": [
+        1,
+        -0.7,
+        -30
+      ],
+      "scale": [
+        8.2,
+        6.4,
+        6
+      ],
+      "rotationY": 8
+    }
+  ]
+}

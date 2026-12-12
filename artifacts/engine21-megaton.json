@@ -1,0 +1,416 @@
+{
+  "format": "plastisand.cartridge/v1",
+  "version": 1,
+  "meta": {
+    "name": "Megaton · 16-prim extension",
+    "description": "Встроенная SDF-диорама Plastisand плюс 16 пользовательских примитивов: лачуги, вывеска, бочки, ящики, камни и забор.",
+    "author": "review",
+    "tags": [
+      "megaton",
+      "diorama",
+      "16-prims"
+    ]
+  },
+  "engine": {
+    "minVersion": 1,
+    "requires": [
+      "geometry.sdf",
+      "light.indirect",
+      "post.aces",
+      "camera.orthographic"
+    ]
+  },
+  "scene": {
+    "preset": "diorama",
+    "camera": {
+      "projection": "orthographic",
+      "position": [
+        5.2,
+        3.6,
+        6.2
+      ],
+      "target": [
+        0,
+        -0.55,
+        0
+      ],
+      "orthoSize": 10,
+      "aperture": 0.12,
+      "focus": 8.5
+    },
+    "environment": {
+      "sky": "overcast",
+      "sunDirection": [
+        -0.5,
+        0.72,
+        0.45
+      ],
+      "sunIntensity": 1.05,
+      "skyIntensity": 1
+    },
+    "geometry": {
+      "primitives": [
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "shack-left",
+          "position": [
+            -2.05,
+            0.2,
+            -0.35
+          ],
+          "scale": [
+            0.42,
+            0.38,
+            0.34
+          ],
+          "material": "patchwork",
+          "rotationY": 18
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "shack-back",
+          "position": [
+            1.15,
+            0.16,
+            -1.55
+          ],
+          "scale": [
+            0.5,
+            0.36,
+            0.34
+          ],
+          "material": "rust",
+          "rotationY": -14
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "sign-board",
+          "position": [
+            0.65,
+            1.18,
+            -0.15
+          ],
+          "scale": [
+            0.62,
+            0.17,
+            0.05
+          ],
+          "material": "cream",
+          "rotationY": 0
+        },
+        {
+          "kind": "sdf",
+          "shape": "cylinder",
+          "name": "sign-post-l",
+          "position": [
+            0.12,
+            0.62,
+            -0.15
+          ],
+          "scale": [
+            0.045,
+            0.52,
+            0.045
+          ],
+          "material": "wood"
+        },
+        {
+          "kind": "sdf",
+          "shape": "cylinder",
+          "name": "sign-post-r",
+          "position": [
+            1.18,
+            0.62,
+            -0.15
+          ],
+          "scale": [
+            0.045,
+            0.52,
+            0.045
+          ],
+          "material": "wood"
+        },
+        {
+          "kind": "sdf",
+          "shape": "cylinder",
+          "name": "barrel-a",
+          "position": [
+            1.85,
+            0.14,
+            0.62
+          ],
+          "scale": [
+            0.16,
+            0.25,
+            0.16
+          ],
+          "material": "rust"
+        },
+        {
+          "kind": "sdf",
+          "shape": "cylinder",
+          "name": "barrel-b",
+          "position": [
+            2.15,
+            0.14,
+            0.45
+          ],
+          "scale": [
+            0.14,
+            0.22,
+            0.14
+          ],
+          "material": "steel"
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "crate-a",
+          "position": [
+            -1.55,
+            0.17,
+            0.85
+          ],
+          "scale": [
+            0.22,
+            0.17,
+            0.2
+          ],
+          "material": "ochre",
+          "rotationY": 10
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "crate-b",
+          "position": [
+            -1.15,
+            0.15,
+            1.1
+          ],
+          "scale": [
+            0.18,
+            0.14,
+            0.16
+          ],
+          "material": "patchwork",
+          "rotationY": -18
+        },
+        {
+          "kind": "sdf",
+          "shape": "ellipsoid",
+          "name": "rock-a",
+          "position": [
+            -2.65,
+            0.12,
+            0.65
+          ],
+          "scale": [
+            0.42,
+            0.28,
+            0.34
+          ],
+          "material": "rock"
+        },
+        {
+          "kind": "sdf",
+          "shape": "ellipsoid",
+          "name": "rock-b",
+          "position": [
+            2.55,
+            0.1,
+            -0.75
+          ],
+          "scale": [
+            0.34,
+            0.22,
+            0.28
+          ],
+          "material": "rock"
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "fence-rail-a",
+          "position": [
+            -2.7,
+            0.28,
+            1.45
+          ],
+          "scale": [
+            0.06,
+            0.035,
+            0.42
+          ],
+          "material": "wood"
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "fence-rail-b",
+          "position": [
+            -2.7,
+            0.5,
+            1.45
+          ],
+          "scale": [
+            0.06,
+            0.035,
+            0.42
+          ],
+          "material": "wood"
+        },
+        {
+          "kind": "sdf",
+          "shape": "box",
+          "name": "wreck",
+          "position": [
+            -2.6,
+            0.16,
+            1.65
+          ],
+          "scale": [
+            0.4,
+            0.16,
+            0.24
+          ],
+          "material": "rust",
+          "rotationY": -24
+        },
+        {
+          "kind": "sdf",
+          "shape": "ellipsoid",
+          "name": "mound-back",
+          "position": [
+            0.2,
+            0.08,
+            -2.05
+          ],
+          "scale": [
+            1.9,
+            0.42,
+            0.62
+          ],
+          "material": "rock"
+        },
+        {
+          "kind": "sdf",
+          "shape": "sphere",
+          "name": "bush-right",
+          "position": [
+            2.5,
+            0.28,
+            0.9
+          ],
+          "scale": [
+            0.22,
+            0.22,
+            0.22
+          ],
+          "material": "settlers"
+        }
+      ]
+    }
+  },
+  "materials": [
+    {
+      "id": "patchwork",
+      "type": "plasticine",
+      "baseColor": "#8c6042",
+      "roughness": 0.74,
+      "waxFresnel": 0.18,
+      "subsurface": 0.22,
+      "cavity": 0.66,
+      "dust": 0.54
+    },
+    {
+      "id": "rust",
+      "type": "plasticine",
+      "baseColor": "#8a4a2e",
+      "roughness": 0.8,
+      "waxFresnel": 0.2,
+      "subsurface": 0.18,
+      "cavity": 0.5,
+      "dust": 0.5
+    },
+    {
+      "id": "cream",
+      "type": "plasticine",
+      "baseColor": "#d9c8a8",
+      "roughness": 0.72,
+      "waxFresnel": 0.2,
+      "subsurface": 0.25,
+      "cavity": 0.4,
+      "dust": 0.45
+    },
+    {
+      "id": "wood",
+      "type": "plasticine",
+      "baseColor": "#6f4d33",
+      "roughness": 0.82,
+      "waxFresnel": 0.12,
+      "subsurface": 0.15,
+      "cavity": 0.5,
+      "dust": 0.4
+    },
+    {
+      "id": "steel",
+      "type": "metal",
+      "baseColor": "#7d7f73",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "dust": 0.3
+    },
+    {
+      "id": "ochre",
+      "type": "plasticine",
+      "baseColor": "#b0894c",
+      "roughness": 0.76,
+      "waxFresnel": 0.2,
+      "subsurface": 0.2,
+      "cavity": 0.5,
+      "dust": 0.45
+    },
+    {
+      "id": "rock",
+      "type": "plasticine",
+      "baseColor": "#8a6a52",
+      "roughness": 0.9,
+      "waxFresnel": 0.1,
+      "subsurface": 0.15,
+      "cavity": 0.5,
+      "dust": 0.5
+    },
+    {
+      "id": "settlers",
+      "type": "wax",
+      "baseColor": "#87935b",
+      "roughness": 0.68,
+      "waxFresnel": 0.3,
+      "subsurface": 0.72,
+      "cavity": 0.3,
+      "dust": 0.28
+    }
+  ],
+  "lighting": {
+    "bounces": 3
+  },
+  "sampling": {
+    "spp": 8,
+    "seed": 3306,
+    "r2": true,
+    "bilateral": true,
+    "bilateralStopSpp": 48
+  },
+  "post": {
+    "toneMapping": "aces",
+    "exposure": 1.12,
+    "bloom": 0.2,
+    "godRays": 0,
+    "vignette": 0.35,
+    "grain": 0.02
+  }
+}

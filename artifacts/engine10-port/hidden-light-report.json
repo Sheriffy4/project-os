@@ -1,0 +1,351 @@
+{
+  "generatedAt": "2026-11-23T19:19:33.529Z",
+  "url": "http://localhost:5182/",
+  "fixture": "test/fixtures/hidden-light.json",
+  "spp": 24,
+  "bounces": 5,
+  "tanF": 0.58,
+  "roi": {
+    "probe": [
+      [
+        -0.3,
+        0.1,
+        0.66
+      ],
+      [
+        0.3,
+        0.1,
+        0.66
+      ],
+      [
+        -0.3,
+        0.1,
+        0.94
+      ],
+      [
+        0.3,
+        0.1,
+        0.94
+      ]
+    ],
+    "points": [
+      [
+        -0.3,
+        0,
+        0.66
+      ],
+      [
+        0.3,
+        0,
+        0.66
+      ],
+      [
+        -0.3,
+        0,
+        0.94
+      ],
+      [
+        0.3,
+        0,
+        0.94
+      ]
+    ],
+    "rect": {
+      "x": 122,
+      "y": 126,
+      "width": 39,
+      "height": 11
+    }
+  },
+  "fixtureAdjustments": [
+    "occluder half-height raised from 0.2 to 0.3 (center and x/z stay [0,0.3,0.3]); it now spans y 0..0.6, meeting the floor and hiding the r=0.2 lamp from both the ROI and the camera",
+    "lamp radius raised from 0.1 to 0.2 (allowed range 0.2..0.35) so the 5-bounce floor mean stays above 5e-4",
+    "ROI x/z from v10 (shifted +0.9 Y) projected onto the floor y=0; the y=0.1 probe plane floats 0.1 above the CLAY floor and samples ~0.2 closer to the occluder",
+    "LDR proof PNGs are tone-mapped from captureHdr at exposure 120; the runtime clamps look.exposure to 1.8, so an engine snapshot of this dark room is nearly black"
+  ],
+  "gpu": {
+    "vendor": "intel",
+    "architecture": "gen-11",
+    "device": "",
+    "description": ""
+  },
+  "accumulation": {
+    "width": 276,
+    "height": 173,
+    "format": "rgba32float",
+    "areaLights": 1,
+    "areaLightPower": 2.0160000600814825,
+    "ms": 25.2
+  },
+  "direct": {
+    "ok": true,
+    "format": "rgba32float",
+    "spp": 24,
+    "rect": {
+      "x": 122,
+      "y": 126,
+      "width": 39,
+      "height": 11
+    },
+    "bytes": 6864,
+    "captureMs": 49.44,
+    "mean": {
+      "rgb": [
+        0.0000034813972115761907,
+        0.000003385997520155844,
+        0.0000032024534503006177
+      ],
+      "luma": 0.0000033930276127082616,
+      "max": 0.000024515481898197323,
+      "pixels": 429,
+      "finite": true
+    },
+    "ldr": {
+      "exposure": 120,
+      "width": 276,
+      "height": 173,
+      "mean": 90.316168551562,
+      "max": 254.99999999999997,
+      "bytes": 48247,
+      "captureMs": 2992.5
+    },
+    "engineSnapshot": {
+      "width": 320,
+      "height": 200,
+      "mean": 2.545476281249991,
+      "max": 50
+    }
+  },
+  "bounced": {
+    "ok": true,
+    "format": "rgba32float",
+    "spp": 24,
+    "rect": {
+      "x": 122,
+      "y": 126,
+      "width": 39,
+      "height": 11
+    },
+    "bytes": 6864,
+    "captureMs": 31.97,
+    "mean": {
+      "rgb": [
+        0.000747683286494011,
+        0.0007152303244030138,
+        0.0006706130138713984
+      ],
+      "luma": 0.0007189084543231769,
+      "max": 0.004805434326827526,
+      "pixels": 429,
+      "finite": true
+    },
+    "ldr": {
+      "exposure": 120,
+      "width": 276,
+      "height": 173,
+      "mean": 132.04353957028337,
+      "max": 254.99999999999997,
+      "bytes": 75017,
+      "captureMs": 2380.75
+    },
+    "engineSnapshot": {
+      "width": 320,
+      "height": 200,
+      "mean": 3.4277426906250477,
+      "max": 66.1404
+    }
+  },
+  "sixteenF": {
+    "ok": true,
+    "format": "rgba16float",
+    "spp": 1,
+    "rect": {
+      "x": 120,
+      "y": 124,
+      "width": 8,
+      "height": 6
+    },
+    "bytes": 384,
+    "captureMs": 12.48,
+    "mean": {
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "luma": 0,
+      "max": 0,
+      "pixels": 48,
+      "finite": true
+    },
+    "wall": {
+      "ok": true,
+      "format": "rgba16float",
+      "rect": {
+        "x": 149,
+        "y": 59,
+        "width": 16,
+        "height": 8
+      },
+      "bytes": 1024,
+      "captureMs": 15.27,
+      "mean": {
+        "rgb": [
+          0.021946847438812256,
+          0.021946847438812256,
+          0.021946847438812256
+        ],
+        "luma": 0.021946847438812256,
+        "max": 0.032501220703125,
+        "pixels": 128,
+        "finite": true
+      }
+    }
+  },
+  "nonPath": {
+    "ok": false,
+    "reason": "empty",
+    "spp": 0,
+    "data": 0
+  },
+  "screenshots": [
+    "artifacts/path-check/hidden-direct.png",
+    "artifacts/path-check/hidden-direct-engine.png",
+    "artifacts/path-check/hidden-bounced.png",
+    "artifacts/path-check/hidden-bounced-engine.png"
+  ],
+  "checks": [
+    {
+      "name": "fixture validates",
+      "ok": true,
+      "details": "{\"ok\":true,\"errors\":[],\"warnings\":[]}"
+    },
+    {
+      "name": "fixture loads",
+      "ok": true,
+      "details": "{\"ok\":true,\"errors\":[],\"warnings\":[]}"
+    },
+    {
+      "name": "captureHdr outside path mode returns ok:false",
+      "ok": true,
+      "details": "{\"ok\":false,\"reason\":\"empty\",\"spp\":0,\"data\":0}"
+    },
+    {
+      "name": "direct pass accumulated the requested SPP",
+      "ok": true,
+      "details": "{\"spp\":24,\"goal\":24}"
+    },
+    {
+      "name": "32f accumulation is active",
+      "ok": true,
+      "details": "{\"format\":\"rgba32float\",\"precision\":\"32f\",\"fallback\":\"\"}"
+    },
+    {
+      "name": "the lamp was extracted as an area light",
+      "ok": true,
+      "details": "{\"areaLights\":1,\"areaLightPower\":2.0160000600814825,\"areaLightCap\":64,\"areaLightDropped\":0}"
+    },
+    {
+      "name": "path accumulation is sized for the display",
+      "ok": true,
+      "details": "{\"width\":276,\"height\":173}"
+    },
+    {
+      "name": "direct readback keeps the requested rect",
+      "ok": true,
+      "details": "{\"x\":122,\"y\":126,\"width\":39,\"height\":11}"
+    },
+    {
+      "name": "direct readback is finite",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "direct-only floor is black (< 1e-4)",
+      "ok": true,
+      "details": "mean 3.393e-6, max 2.45e-5"
+    },
+    {
+      "name": "direct screenshot is not black",
+      "ok": true,
+      "details": "{\"mean\":90.32,\"max\":255}"
+    },
+    {
+      "name": "bounced pass accumulated the requested SPP",
+      "ok": true,
+      "details": "{\"spp\":24,\"bounces\":5}"
+    },
+    {
+      "name": "bounced readback keeps the requested rect",
+      "ok": true,
+      "details": "{\"x\":122,\"y\":126,\"width\":39,\"height\":11}"
+    },
+    {
+      "name": "bounced readback is finite",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "5 bounces light the floor (> 5e-4)",
+      "ok": true,
+      "details": "mean 7.189e-4"
+    },
+    {
+      "name": "indirect light dominates direct (4x)",
+      "ok": true,
+      "details": "7.189e-4 / 3.393e-6"
+    },
+    {
+      "name": "bounced screenshot is not black",
+      "ok": true,
+      "details": "{\"mean\":132.04,\"max\":255}"
+    },
+    {
+      "name": "engine snapshots are not fully black",
+      "ok": true,
+      "details": "{\"direct\":50,\"bounced\":66.1}"
+    },
+    {
+      "name": "16f accumulation is active",
+      "ok": true,
+      "details": "{\"format\":\"rgba16float\",\"precision\":\"16f\"}"
+    },
+    {
+      "name": "16f readback reports rgba16float",
+      "ok": true,
+      "details": "{\"ok\":true,\"format\":\"rgba16float\"}"
+    },
+    {
+      "name": "16f readback keeps the requested rect",
+      "ok": true,
+      "details": "{\"x\":120,\"y\":124,\"width\":8,\"height\":6}"
+    },
+    {
+      "name": "16f readback is finite",
+      "ok": true,
+      "details": "{\"rgb\":[0,0,0],\"luma\":0,\"max\":0,\"pixels\":48,\"finite\":true}"
+    },
+    {
+      "name": "16f half-float decode sees the lit wall",
+      "ok": true,
+      "details": "{\"max\":0.032501220703125,\"luma\":0.021946847438812256}"
+    },
+    {
+      "name": "captureHdr at spp = 0 returns ok:false",
+      "ok": true,
+      "details": "{\"ok\":false,\"reason\":\"empty\",\"spp\":0,\"data\":0}"
+    },
+    {
+      "name": "no console or page errors",
+      "ok": true,
+      "details": ""
+    }
+  ],
+  "emptyPath": {
+    "ok": false,
+    "reason": "empty",
+    "spp": 0,
+    "data": 0
+  },
+  "ok": true
+}

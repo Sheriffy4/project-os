@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-11-23T18:49:59.754Z",
+  "url": "http://localhost:5182/",
+  "results": [
+    {
+      "name": "16f pathMode starts",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":false,\"spp\":0,\"goal\":4,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":0,\"height\":0,\"fallback\":\"\"}"
+    },
+    {
+      "name": "16f format is rgba16float",
+      "ok": true,
+      "details": "{\"format\":\"rgba16float\",\"precision\":\"16f\"}"
+    },
+    {
+      "name": "16f image is not black",
+      "ok": true,
+      "details": "{\"mean\":71.6,\"std\":27.16,\"max\":119.7,\"dark\":0.001}"
+    },
+    {
+      "name": "16f stats carry goal/bounces",
+      "ok": true,
+      "details": "{\"goal\":4,\"bounces\":2,\"spp\":4}"
+    },
+    {
+      "name": "32f pathMode starts",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":false,\"spp\":0,\"goal\":4,\"bounces\":2,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":320,\"height\":200,\"fallback\":\"\"}"
+    },
+    {
+      "name": "32f format is rgba32float",
+      "ok": true,
+      "details": "{\"format\":\"rgba32float\",\"precision\":\"32f\",\"fallback\":\"\"}"
+    },
+    {
+      "name": "32f image is not black",
+      "ok": true,
+      "details": "{\"mean\":71.31,\"std\":26.83,\"max\":119.4,\"dark\":0.001}"
+    },
+    {
+      "name": "32f matches 16f within ~3%",
+      "ok": true,
+      "details": "mean 71.595 vs 71.309 (dMean 0.400%), std 27.162 vs 26.828 (dStd 1.232%)"
+    },
+    {
+      "name": "still goal clamps to 1024",
+      "ok": true,
+      "details": "{\"goal\":1024,\"spp\":6}"
+    },
+    {
+      "name": "still bounces clamp to 8",
+      "ok": true,
+      "details": "{\"bounces\":8}"
+    },
+    {
+      "name": "still frame is not black at 2+ spp",
+      "ok": true,
+      "details": "{\"spp\":6,\"mean\":73.46,\"max\":202.3,\"size\":\"1062x664\"}"
+    },
+    {
+      "name": "bounces 0 is accepted",
+      "ok": true,
+      "details": "{\"bounces\":0,\"goal\":4,\"spp\":4}"
+    },
+    {
+      "name": "bounces 0 still renders direct light",
+      "ok": true,
+      "details": "{\"mean\":53.29,\"std\":36.77,\"max\":106.8}"
+    },
+    {
+      "name": "32f -> 16f resets accumulation",
+      "ok": true,
+      "details": "{\"minSpp\":0,\"samples\":[\"rgba32float:0\",\"rgba16float:0\",\"rgba16float:0\",\"rgba16float:0\",\"rgba16float:1\",\"rgba16float:1\",\"rgba16float:1\",\"rgba16float:1\",\"rgba16float:1\",\"rgba16float:2\",\"rgba16float:2\",\"rgba16float:2\"]}"
+    },
+    {
+      "name": "32f -> 16f follows the format",
+      "ok": true,
+      "details": "[{\"spp\":0,\"format\":\"rgba32float\",\"fallback\":\"\"},{\"spp\":0,\"format\":\"rgba16float\",\"fallback\":\"\"},{\"spp\":0,\"format\":\"rgba16float\",\"fallback\":\"\"}]"
+    },
+    {
+      "name": "16f -> 32f follows the format",
+      "ok": true,
+      "details": "[{\"spp\":0,\"format\":\"rgba32float\"},{\"spp\":0,\"format\":\"rgba32float\"},{\"spp\":0,\"format\":\"rgba32float\"}]"
+    },
+    {
+      "name": "16f -> 32f resets accumulation",
+      "ok": true,
+      "details": "{\"backMin\":0}"
+    },
+    {
+      "name": "no format fallback was needed",
+      "ok": true,
+      "details": "{\"fallback\":\"\",\"format\":\"rgba32float\"}"
+    },
+    {
+      "name": "no console/WebGPU errors",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "name": "still: true selects 32f",
+      "ok": true,
+      "details": "{\"format\":\"rgba32float\",\"precision\":\"32f\"}"
+    },
+    {
+      "name": "still: true keeps spp/bounces unchanged",
+      "ok": true,
+      "details": "{\"goal\":7,\"bounces\":3}"
+    },
+    {
+      "name": "still: true did not change the entry result",
+      "ok": true,
+      "details": "{\"mode\":true,\"supported\":true,\"active\":false,\"spp\":0,\"goal\":7,\"bounces\":3,\"format\":\"rgba16float\",\"precision\":\"16f\",\"ms\":0,\"width\":320,\"height\":200,\"fallback\":\"\"}"
+    },
+    {
+      "name": "explicit precision overrides still",
+      "ok": true,
+      "details": "{\"format\":\"rgba16float\",\"precision\":\"16f\"}"
+    },
+    {
+      "name": "spp clamps to 1024 / bounces to 8",
+      "ok": true,
+      "details": "{\"goal\":1024,\"bounces\":8,\"spp\":0}"
+    },
+    {
+      "name": "simulated 32f rejection keeps path mode working",
+      "ok": true,
+      "details": "{\"ok\":true,\"format\":\"rgba16float\",\"precision\":\"16f\"}"
+    },
+    {
+      "name": "simulated 32f rejection reports a fallback",
+      "ok": true,
+      "details": "{\"fallback\":\"32f accumulation unavailable (simulated: rgba32float unsupported); using 16f\"}"
+    },
+    {
+      "name": "fallback frame is not black",
+      "ok": true,
+      "details": "69.93990115001509"
+    },
+    {
+      "name": "fallback path has no console errors",
+      "ok": true,
+      "details": ""
+    }
+  ],
+  "fallbackReport": {
+    "ok": true,
+    "format": "rgba16float",
+    "precision": "16f",
+    "fallback": "32f accumulation unavailable (simulated: rgba32float unsupported); using 16f",
+    "mean": 69.93990115001509,
+    "errors": []
+  },
+  "ok": true
+}

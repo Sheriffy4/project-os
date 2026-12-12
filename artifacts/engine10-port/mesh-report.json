@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-11-23T19:23:18.555Z",
+  "cases": [
+    {
+      "cartridge": "primitive-demo.json",
+      "object": 1,
+      "res": 64,
+      "floodFill": false,
+      "name": "primitive-demo-object1",
+      "minVertices": 1000,
+      "scene": "main",
+      "path": "D:\\clay\\clay-style-game-interface (1)\\artifacts\\mesh-export\\primitive-demo-object1.obj",
+      "bytes": 337397,
+      "ply": null,
+      "ok": true,
+      "stats": {
+        "vertices": 2444,
+        "faces": 4876,
+        "triangles": 4876,
+        "quads": 2438,
+        "format": "obj",
+        "islands": "all",
+        "minIslandShare": 0.02,
+        "grid": 65,
+        "res": 64,
+        "step": 0.048968253968216496,
+        "ms": 419.7792,
+        "target": {
+          "start": 1,
+          "count": 3,
+          "object": 1,
+          "mode": "object"
+        },
+        "bbox": {
+          "min": [
+            -1.45,
+            -0.27999999999999997,
+            -0.33
+          ],
+          "max": [
+            1.634999999997639,
+            1.2249999999999999,
+            0.33
+          ]
+        },
+        "components": 3,
+        "keptComponents": 3,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "closed": true,
+        "watertight": true,
+        "volume": 0.35662763828512145,
+        "euler": 6,
+        "boundsMin": [
+          -1.3871665000915527,
+          -0.2167414426803589,
+          -0.2693263292312622
+        ],
+        "boundsMax": [
+          1.5710355043411255,
+          1.0928210020065308,
+          0.2693263292312622
+        ],
+        "topology": {
+          "vertices": 2444,
+          "triangles": 4876,
+          "components": 3,
+          "keptComponents": 3,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "closed": true,
+          "watertight": true,
+          "volume": 0.35662763828512145,
+          "boundsMin": [
+            -1.3871665000915527,
+            -0.2167414426803589,
+            -0.2693263292312622
+          ],
+          "boundsMax": [
+            1.5710355043411255,
+            1.0928210020065308,
+            0.2693263292312622
+          ],
+          "euler": 6
+        },
+        "cappedBoundarySamples": 0,
+        "flippedTriangles": 0,
+        "flood": null,
+        "warnings": [
+          "lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render"
+        ]
+      },
+      "warnings": [
+        "lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render"
+      ]
+    },
+    {
+      "cartridge": "wasteland.json",
+      "object": 1,
+      "res": 48,
+      "floodFill": false,
+      "name": "wasteland-object1",
+      "minVertices": 1000,
+      "scene": "town",
+      "path": "D:\\clay\\clay-style-game-interface (1)\\artifacts\\mesh-export\\wasteland-object1.obj",
+      "bytes": 357346,
+      "ply": null,
+      "ok": true,
+      "stats": {
+        "vertices": 2596,
+        "faces": 5196,
+        "triangles": 5196,
+        "quads": 2598,
+        "format": "obj",
+        "islands": "all",
+        "minIslandShare": 0.02,
+        "grid": 49,
+        "res": 48,
+        "step": 0.04212765957446808,
+        "ms": 1576.4538,
+        "target": {
+          "start": 1,
+          "count": 35,
+          "object": 1,
+          "mode": "object"
+        },
+        "bbox": {
+          "min": [
+            0.6707085788066613,
+            -0.10999999999999993,
+            1.0150424786162195
+          ],
+          "max": [
+            1.6173114111957192,
+            1.87,
+            1.7481848411647722
+          ]
+        },
+        "components": 1,
+        "keptComponents": 1,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "closed": true,
+        "watertight": true,
+        "volume": 0.24774919646389448,
+        "euler": -2,
+        "boundsMin": [
+          0.7152924537658691,
+          -0.04464621841907501,
+          1.08045494556427
+        ],
+        "boundsMax": [
+          1.5733160972595215,
+          1.8283857107162476,
+          1.6724507808685303
+        ],
+        "topology": {
+          "vertices": 2596,
+          "triangles": 5196,
+          "components": 1,
+          "keptComponents": 1,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "closed": true,
+          "watertight": true,
+          "volume": 0.24774919646389448,
+          "boundsMin": [
+            0.7152924537658691,
+            -0.04464621841907501,
+            1.08045494556427
+          ],
+          "boundsMax": [
+            1.5733160972595215,
+            1.8283857107162476,
+            1.6724507808685303
+          ],
+          "euler": -2
+        },
+        "cappedBoundarySamples": 0,
+        "flippedTriangles": 9,
+        "flood": null,
+        "warnings": [
+          "lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render"
+        ]
+      },
+      "warnings": [
+        "lump/fbm noise is omitted: the renderer adds time-dependent noise (u.boil), so the exported surface is smoother than the live render"
+      ]
+    }
+  ],
+  "ok": true
+}

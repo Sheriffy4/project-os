@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-11-23T19:16:50.973Z",
+  "naga": {
+    "package": "naga-wasm",
+    "version": "30.2.0",
+    "core": "30.0.1"
+  },
+  "esbuild": {
+    "version": "0.28.2"
+  },
+  "attempts": 1,
+  "ok": true,
+  "bundleError": null,
+  "modules": [
+    {
+      "name": "WGSL",
+      "file": "src/engine/webgpu-shader.ts",
+      "lines": 1222,
+      "lineFloor": null,
+      "bytes": 45931,
+      "parse": "pass",
+      "validate": "pass",
+      "entryPoints": [],
+      "declaredEntryPoints": [
+        "fs(fragment)",
+        "fsBaked(fragment)",
+        "fsPost(fragment)",
+        "fsTaa(fragment)",
+        "vs(vertex)",
+        "vsPost(vertex)"
+      ],
+      "status": "PASS",
+      "error": null,
+      "locations": []
+    },
+    {
+      "name": "PATH_WGSL",
+      "file": "src/engine/webgpu-shader.ts",
+      "lines": 1689,
+      "lineFloor": 1200,
+      "bytes": 63097,
+      "parse": "pass",
+      "validate": "pass",
+      "entryPoints": [
+        {
+          "name": "fsPath",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        }
+      ],
+      "declaredEntryPoints": [
+        "fs(fragment)",
+        "fsBaked(fragment)",
+        "fsPath(fragment)",
+        "fsPost(fragment)",
+        "fsTaa(fragment)",
+        "vs(vertex)",
+        "vsPost(vertex)"
+      ],
+      "status": "PASS",
+      "error": null,
+      "locations": []
+    },
+    {
+      "name": "PATH_POST_WGSL",
+      "file": "src/engine/path-post-wgsl.ts",
+      "lines": 283,
+      "lineFloor": null,
+      "bytes": 12253,
+      "parse": "pass",
+      "validate": "pass",
+      "entryPoints": [
+        {
+          "name": "vsPathPost",
+          "stage": "vertex",
+          "declared": true,
+          "stageFound": "vertex",
+          "status": "PASS"
+        },
+        {
+          "name": "fsResolve",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsBloomPrefilter",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsBloomDown",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsBloomUp",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsGodRays",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsComposite",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        },
+        {
+          "name": "fsCompositeAgX",
+          "stage": "fragment",
+          "declared": true,
+          "stageFound": "fragment",
+          "status": "PASS"
+        }
+      ],
+      "declaredEntryPoints": [
+        "fsBloomDown(fragment)",
+        "fsBloomPrefilter(fragment)",
+        "fsBloomUp(fragment)",
+        "fsComposite(fragment)",
+        "fsCompositeAgX(fragment)",
+        "fsGodRays(fragment)",
+        "fsResolve(fragment)",
+        "vsPathPost(vertex)"
+      ],
+      "status": "PASS",
+      "error": null,
+      "locations": []
+    }
+  ]
+}
