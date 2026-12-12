@@ -45,3 +45,7 @@ Thumbs.db
 
 projects/*/vault/.obsidian/workspace*
 projects/*/vault/.obsidian/cache
+
+# syncthing-rs partial downloads
+~syncthing~*.tmp
+*.syncthing-part
