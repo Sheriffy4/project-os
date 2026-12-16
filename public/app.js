@@ -1118,12 +1118,20 @@ function scheduleSyncRefresh() {
   if (state.syncTimer) clearTimeout(state.syncTimer);
   state.syncTimer = null;
   if (state.view !== 'sync') return;
+  // A hidden tab does not need the status of every folder: stop polling
+  // until it is visible again (see the visibilitychange listener).
+  if (document.hidden) return;
   const delay = state.syncStatus?.job?.status === 'running' || state.syncStatus?.maintenance ? 1200 : 4000;
   state.syncTimer = setTimeout(() => {
     state.syncTimer = null;
     if (state.view === 'sync') refreshSync(true);
   }, delay);
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || state.view !== 'sync') return;
+  refreshSync(true);
+});
 
 async function saveSyncConfigPatch(patch, message = 'Настройки синхронизации сохранены') {
   const result = await api('/api/sync/config', { method: 'PUT', body: patch });
